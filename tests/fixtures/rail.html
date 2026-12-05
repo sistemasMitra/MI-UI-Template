@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · Mi app</title>
+
+
+  <!-- mi-ui (adjust the path to where you copied dist/) -->
+  <link rel="stylesheet" href="../../dist/css/mi-ui.min.css">
+  <!-- Tabler Icons webfont: <i class="ti ti-home"></i> → https://tabler.io/icons -->
+  <link rel="stylesheet" href="../../dist/icons/tabler-icons.min.css">
+  <!-- Optional DataTables add-on -->
+  <!-- <link rel="stylesheet" href="../../dist/css/mi-ui.datatables.min.css"> -->
+
+  <!-- Apply the saved theme before first paint (prevents a light/dark flash) -->
+  <script>
+    (function () {
+      var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
+      if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-bs-theme", m);
+    })();
+  </script>
+</head>
+<body>
+<div class="page">
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <a href="/" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+
+    <ul class="sidebar-nav">
+      <!-- The link matching the current URL gets .active automatically -->
+      <li><a class="sidebar-link" href="/"><i class="ti ti-home" aria-hidden="true"></i><span>Inicio</span></a></li>
+
+      <li class="sidebar-heading">Administración</li>
+      <li><a class="sidebar-link" href="/usuarios"><i class="ti ti-users" aria-hidden="true"></i><span>Usuarios</span></a></li>
+      <li>
+        <a class="sidebar-link" href="#menu-config" data-bs-toggle="collapse" aria-expanded="false" aria-controls="menu-config"><i class="ti ti-settings" aria-hidden="true"></i><span>Configuración</span></a>
+        <ul class="sidebar-submenu collapse" id="menu-config">
+          <li><a class="sidebar-link" href="/configuracion/general">General</a></li>
+          <li><a class="sidebar-link" href="/configuracion/permisos">Permisos</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer small">v1.0.0</div>
+  </aside>
+
+  <div class="page-wrapper">
+    <!-- ===== Topbar ===== -->
+    <header class="topbar">
+      <button class="btn btn-ghost btn-icon" data-mi-toggle="sidebar" aria-label="Alternar menú"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <input class="form-control topbar-search d-none d-md-block" type="search" placeholder="Buscar…" aria-label="Buscar">
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-icon" data-mi-toggle="theme" aria-label="Cambiar tema"><i class="ti ti-moon" aria-hidden="true"></i></button>
+        <button class="btn btn-ghost btn-icon" aria-label="Notificaciones"><i class="ti ti-bell" aria-hidden="true"></i></button>
+        <div class="dropdown">
+          <a href="#" class="d-flex" data-bs-toggle="dropdown" aria-label="Menú de usuario"><span class="avatar avatar-sm bg-primary-soft text-primary">JP</span></a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/perfil">Perfil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/logout">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Content ===== -->
+    <main class="page-body">
+      <div class="page-header">
+        <div>
+          <div class="page-pretitle">Sección</div>
+          <h1 class="page-title">Título de la página</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary"><i class="ti ti-plus" aria-hidden="true"></i>Nuevo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">Tu contenido va aquí.</div>
+      </div>
+    </main>
+
+    <footer class="page-footer">© Mi app</footer>
+  </div>
+</div>
+
+<script src="../../dist/js/mi-ui.min.js"></script>
+<!-- Optional DataTables add-on (after mi-ui.min.js) -->
+<!-- <script src="../../dist/js/mi-ui.datatables.min.js"></script> -->
+</body>
+</html>
