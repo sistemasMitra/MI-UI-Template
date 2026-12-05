@@ -8,6 +8,8 @@
 
   .card { --#{$prefix}card-box-shadow: 0 0 0 1px #{rgba($white, .1)}; }
   .dropdown-menu { --#{$prefix}dropdown-box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
+  .sidebar-flyout { box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
+  .sidebar-tooltip { box-shadow: 0 0 0 1px #{rgba($white, .1)}; }
   .toast { --#{$prefix}toast-box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
   .topbar { box-shadow: none; }
 

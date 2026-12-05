@@ -331,7 +331,7 @@
         </div>
 
         <div class="docs-classes">
-          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code>
+          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code><code>.sidebar-tooltip</code><code>.sidebar-flyout</code><code>data-mi-flyout="false"</code>
         </div>
       </section>
 
@@ -1196,7 +1196,7 @@ t.hide();</code></pre>
             <table class="table card-table">
               <thead><tr><th>Atributo / función</th><th>Qué hace</th></tr></thead>
               <tbody>
-                <tr><td><code>data-mi-toggle="sidebar"</code></td><td>Colapsa la sidebar en desktop (se recuerda) o la abre como panel en móvil. <kbd>Esc</kbd> la cierra.</td></tr>
+                <tr><td><code>data-mi-toggle="sidebar"</code></td><td>Colapsa la sidebar en desktop (se recuerda) o la abre como panel en móvil. <kbd>Esc</kbd> la cierra. Colapsada, cada ícono muestra su nombre en un tooltip y los submenús se abren en un panel flotante (hover, clic o <kbd>Enter</kbd>; <kbd>↑</kbd>/<kbd>↓</kbd> para recorrer). Desactivá el panel con <code>data-mi-flyout="false"</code> en <code>.sidebar</code>.</td></tr>
                 <tr><td><code>data-mi-toggle="theme"</code></td><td>Alterna claro/oscuro. Con <code>data-mi-theme="auto|light|dark"</code> fija un modo.</td></tr>
                 <tr><td><code>MiUI.setTheme("dark")</code></td><td>Cambia el tema por código y lo guarda.</td></tr>
                 <tr><td><code>MiUI.toggleTheme()</code></td><td>Alterna el tema por código.</td></tr>

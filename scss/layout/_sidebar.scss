@@ -181,13 +181,107 @@
     .sidebar-brand { padding: 0; justify-content: center; }
     .brand-text,
     .sidebar-heading,
-    .sidebar-link > span,
     .sidebar-link .badge,
     .sidebar-link[data-bs-toggle="collapse"]::after,
     .sidebar-submenu,
     .sidebar-footer { display: none !important; }
-    .sidebar-link { justify-content: center; }
+    .sidebar-link { position: relative; justify-content: center; }
+
+    // Label stays in the accessibility tree (visually hidden), shown on hover/focus by the rail tooltip
+    .sidebar-link > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    // Children are hidden in the rail: highlight the parent of the active page
+    li:has(> .sidebar-submenu .active) > .sidebar-link {
+      color: var(--#{$prefix}sidebar-active-color);
+      background: var(--#{$prefix}sidebar-active-bg);
+      .icon, .ti { color: currentColor; }
+    }
   }
+}
+
+// ----- Rail helpers (JS: js/plugins/sidebar-rail.js). Rendered in <body> with position: fixed
+// so the scrolling .sidebar-nav does not clip them.
+.sidebar-tooltip {
+  position: fixed;
+  z-index: $zindex-tooltip;
+  max-width: 16rem;
+  padding: .375rem .625rem;
+  border-radius: $border-radius;
+  background: $tooltip-bg;
+  color: $white;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  line-height: 1rem;
+  white-space: nowrap;
+  box-shadow: $tw-shadow-lg;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-.25rem);
+  transition: opacity .15s, transform .15s;
+
+  &.show { opacity: 1; transform: none; }
+}
+
+.sidebar-flyout {
+  position: fixed;
+  z-index: $zindex-dropdown;
+  min-width: 12rem;
+  max-width: 18rem;
+  padding: .25rem;
+  border-radius: $border-radius-lg;
+  background: var(--#{$prefix}surface);
+  box-shadow: $tw-shadow-lg, $tw-ring;
+  opacity: 0;
+  transform: translateX(-.25rem);
+  transition: opacity .15s, transform .15s;
+
+  &.show { opacity: 1; transform: none; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+}
+
+.sidebar-flyout-header {
+  padding: .5rem .75rem .375rem;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  line-height: 1rem;
+  color: var(--#{$prefix}secondary-color);
+  white-space: nowrap;
+}
+
+.sidebar-flyout-link {
+  display: block;
+  padding: .5rem .75rem;
+  border-radius: $border-radius-sm;
+  color: var(--#{$prefix}body-color);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--#{$prefix}emphasis-color);
+    background: var(--#{$prefix}tertiary-bg);
+    text-decoration: none;
+  }
+  &:focus-visible { outline: 2px solid var(--#{$prefix}primary); outline-offset: -2px; }
+
+  &.active {
+    color: var(--#{$prefix}primary);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-tooltip,
+  .sidebar-flyout { transition: none; transform: none; }
 }
 
 // Close button injected by JS: sits just outside the drawer, over the backdrop (Tailwind UI pattern)

@@ -87,7 +87,8 @@ docs/                 # catálogo + guía de integración
 
 | Atributo / función | Qué hace |
 |---|---|
-| `data-mi-toggle="sidebar"` | Colapsa la sidebar (escritorio) o la abre como panel (móvil) |
+| `data-mi-toggle="sidebar"` | Colapsa la sidebar (escritorio) o la abre como panel (móvil). Colapsada: tooltips con el nombre y submenús en panel flotante (teclado incluido) |
+| `data-mi-flyout="false"` (en `.sidebar`) | Desactiva el panel flotante de submenús en modo colapsado |
 | `data-mi-toggle="theme"` | Alterna claro/oscuro. `MiUI.setTheme("dark" \| "light" \| "auto")` |
 | `MiUI.toast({ title, message, variant })` / `data-mi-toast='{...}'` | Notificación con barra de carga y cierre automático |
 | `data-mi-datatable` / `MiUI.dataTable(el, opts)` | Tabla de datos (requiere el complemento) |
@@ -113,7 +114,7 @@ npm publish --access public
 
 ## Roadmap
 
-- [ ] Flyout de submenús con la sidebar colapsada
+- [x] Flyout de submenús con la sidebar colapsada
 - [ ] Componentes: timeline, ribbons, kanban, file upload, accordion, spinners
 - [ ] Variantes de layout: horizontal, boxed, RTL
 - [ ] Skins para Select2, Flatpickr y SweetAlert2

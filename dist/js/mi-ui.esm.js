@@ -1,9 +1,218 @@
 // js/index.js
 import * as bootstrap from "bootstrap";
 
+// js/plugins/sidebar-rail.js
+var PARENT = '[data-bs-toggle="collapse"]';
+var CLOSE_DELAY = 150;
+var GAP = 8;
+var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+var uid = 0;
+function initSidebarRail({ sidebar, isRail, mobileQuery: mobileQuery2 }) {
+  const flyoutEnabled = sidebar.dataset.miFlyout !== "false";
+  const canHover = window.matchMedia("(hover: hover)");
+  const isRTL = () => getComputedStyle(sidebar).direction === "rtl";
+  function placeBeside(el, top) {
+    const rail = sidebar.getBoundingClientRect();
+    const maxTop = window.innerHeight - el.offsetHeight - GAP;
+    el.style.top = `${Math.max(GAP, Math.min(top, maxTop))}px`;
+    el.style.left = isRTL() ? `${rail.left - GAP - el.offsetWidth}px` : `${rail.right + GAP}px`;
+  }
+  const labelOf = (link) => (link.querySelector(":scope > span")?.textContent || link.textContent).trim();
+  const isParent = (link) => flyoutEnabled && link.matches(PARENT);
+  let tip = null;
+  let tipFor = null;
+  function showTip(link) {
+    if (!isRail() || link === flyoutParent) return;
+    const text = labelOf(link);
+    if (!text) return;
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.className = "sidebar-tooltip";
+      tip.setAttribute("aria-hidden", "true");
+      document.body.appendChild(tip);
+    }
+    tip.textContent = text;
+    tipFor = link;
+    const r = link.getBoundingClientRect();
+    placeBeside(tip, r.top + r.height / 2 - tip.offsetHeight / 2);
+    tip.classList.add("show");
+  }
+  function hideTip() {
+    tipFor = null;
+    tip?.classList.remove("show");
+  }
+  let panel = null;
+  let flyoutParent = null;
+  let openedBy = null;
+  let closeTimer = null;
+  const submenuOf = (parent) => {
+    const ref = parent.getAttribute("data-bs-target") || parent.getAttribute("href") || "";
+    return ref.startsWith("#") ? document.getElementById(ref.slice(1)) : null;
+  };
+  const panelLinks = () => panel ? [...panel.querySelectorAll(".sidebar-flyout-link")] : [];
+  function build2(parent, submenu) {
+    const id = `mi-flyout-${++uid}`;
+    const nav = document.createElement("nav");
+    nav.className = "sidebar-flyout";
+    nav.id = id;
+    nav.setAttribute("aria-labelledby", `${id}-title`);
+    const header = document.createElement("div");
+    header.className = "sidebar-flyout-header";
+    header.id = `${id}-title`;
+    header.textContent = labelOf(parent);
+    const list = document.createElement("ul");
+    submenu.querySelectorAll("a.sidebar-link[href]").forEach((src) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.className = "sidebar-flyout-link";
+      a.href = src.getAttribute("href");
+      a.textContent = labelOf(src);
+      if (src.classList.contains("active")) a.classList.add("active");
+      if (src.hasAttribute("aria-current")) a.setAttribute("aria-current", src.getAttribute("aria-current"));
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    nav.append(header, list);
+    return nav;
+  }
+  function openFlyout(parent, how, { focus = false } = {}) {
+    clearTimeout(closeTimer);
+    if (flyoutParent === parent) {
+      if (how === "click") openedBy = "click";
+      if (focus) panelLinks()[0]?.focus();
+      return;
+    }
+    closeFlyout();
+    const submenu = submenuOf(parent);
+    if (!submenu) return;
+    hideTip();
+    panel = build2(parent, submenu);
+    document.body.appendChild(panel);
+    flyoutParent = parent;
+    openedBy = how;
+    parent.dataset.miControls = parent.getAttribute("aria-controls") || "";
+    parent.setAttribute("aria-controls", panel.id);
+    parent.setAttribute("aria-expanded", "true");
+    placeBeside(panel, parent.getBoundingClientRect().top);
+    requestAnimationFrame(() => panel?.classList.add("show"));
+    if (focus) panelLinks()[0]?.focus();
+  }
+  function closeFlyout({ restoreFocus = false } = {}) {
+    clearTimeout(closeTimer);
+    if (!panel) return;
+    const parent = flyoutParent;
+    const submenu = submenuOf(parent);
+    panel.remove();
+    panel = null;
+    flyoutParent = null;
+    openedBy = null;
+    if (parent.dataset.miControls) parent.setAttribute("aria-controls", parent.dataset.miControls);
+    else parent.removeAttribute("aria-controls");
+    delete parent.dataset.miControls;
+    parent.setAttribute("aria-expanded", String(!!submenu?.classList.contains("show")));
+    if (restoreFocus) parent.focus({ preventScroll: true });
+  }
+  const scheduleClose = () => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => closeFlyout(), CLOSE_DELAY);
+  };
+  function focusAfterParent() {
+    const all = [...document.querySelectorAll(FOCUSABLE)].filter(
+      (el) => el.offsetParent !== null && !panel.contains(el) && !el.closest("[inert]")
+    );
+    const next = all[all.indexOf(flyoutParent) + 1];
+    closeFlyout();
+    next?.focus();
+  }
+  window.addEventListener(
+    "click",
+    (e) => {
+      const parent = e.target.closest(`.sidebar ${PARENT}`);
+      if (parent && isRail() && flyoutEnabled) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (flyoutParent === parent && openedBy === "click") closeFlyout();
+        else openFlyout(parent, "click", { focus: e.detail === 0 });
+        return;
+      }
+      if (panel && !panel.contains(e.target)) closeFlyout();
+    },
+    true
+  );
+  sidebar.addEventListener("pointerover", (e) => {
+    const link = e.target.closest(".sidebar-link");
+    if (!link || !isRail() || link.contains(e.relatedTarget)) return;
+    if (isParent(link) && canHover.matches) openFlyout(link, "hover");
+    else showTip(link);
+  });
+  sidebar.addEventListener("pointerout", (e) => {
+    const link = e.target.closest(".sidebar-link");
+    if (!link || link.contains(e.relatedTarget)) return;
+    if (link === tipFor) hideTip();
+    if (link === flyoutParent && openedBy === "hover" && !panel?.contains(e.relatedTarget)) scheduleClose();
+  });
+  document.addEventListener("pointerover", (e) => {
+    if (panel?.contains(e.target)) clearTimeout(closeTimer);
+  });
+  document.addEventListener("pointerout", (e) => {
+    if (!panel?.contains(e.target) || panel.contains(e.relatedTarget)) return;
+    if (openedBy === "hover" && !flyoutParent?.contains(e.relatedTarget)) scheduleClose();
+  });
+  sidebar.addEventListener("focusin", (e) => {
+    const link = e.target.closest(".sidebar-link");
+    if (link && isRail()) showTip(link);
+  });
+  sidebar.addEventListener("focusout", hideTip);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      hideTip();
+      if (panel && (panel.contains(document.activeElement) || document.activeElement === flyoutParent)) {
+        closeFlyout({ restoreFocus: true });
+      }
+      return;
+    }
+    if (!panel) return;
+    if (document.activeElement === flyoutParent && e.key === "ArrowDown") {
+      e.preventDefault();
+      panelLinks()[0]?.focus();
+      return;
+    }
+    if (!panel.contains(document.activeElement)) return;
+    const links = panelLinks();
+    const i = links.indexOf(document.activeElement);
+    const go = (n) => {
+      e.preventDefault();
+      links[(n + links.length) % links.length]?.focus();
+    };
+    if (e.key === "ArrowDown") go(i + 1);
+    else if (e.key === "ArrowUp") go(i - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(links.length - 1);
+    else if (e.key === "Tab") {
+      if (e.shiftKey && i === 0) {
+        e.preventDefault();
+        closeFlyout({ restoreFocus: true });
+      } else if (!e.shiftKey && i === links.length - 1) {
+        e.preventDefault();
+        focusAfterParent();
+      }
+    }
+  });
+  const reset = () => {
+    hideTip();
+    closeFlyout();
+  };
+  sidebar.querySelector(".sidebar-nav")?.addEventListener("scroll", reset, { passive: true });
+  window.addEventListener("resize", reset);
+  mobileQuery2.addEventListener("change", reset);
+  new MutationObserver(() => {
+    if (!isRail()) reset();
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+}
+
 // js/plugins/sidebar.js
 var KEY = "mi-ui:sidebar-collapsed";
-var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+var FOCUSABLE2 = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 function mobileQuery() {
   const bp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mi-sidebar-breakpoint")) || 992;
   return window.matchMedia(`(max-width: ${bp - 0.02}px)`);
@@ -103,7 +312,7 @@ function initSidebar() {
       return;
     }
     if (e.key === "Tab") {
-      const items = [...sidebar.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+      const items = [...sidebar.querySelectorAll(FOCUSABLE2)].filter((el) => el.offsetParent !== null);
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -121,6 +330,11 @@ function initSidebar() {
     syncA11y();
   });
   syncA11y();
+  initSidebarRail({
+    sidebar,
+    mobileQuery: MOBILE,
+    isRail: () => body.classList.contains("sidebar-collapsed") && !MOBILE.matches
+  });
   const path = location.pathname.replace(/\/$/, "");
   document.querySelectorAll(".sidebar-link[href]").forEach((a) => {
     if (a.getAttribute("href").startsWith("#")) return;

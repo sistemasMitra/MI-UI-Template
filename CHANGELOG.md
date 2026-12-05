@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Added
+- Collapsed sidebar (icon rail): tooltip with each link label on hover/focus.
+- Collapsed sidebar: submenu flyout panel (hover, click or keyboard; Arrow keys, Home/End, Escape, Tab out). Opt out with `data-mi-flyout="false"` on `.sidebar`.
+- Collapsed sidebar: a submenu parent shows the active state when one of its children is the current page.
+
+### Fixed
+- Collapsed sidebar links kept no accessible name (labels used `display: none`); labels are now visually hidden instead.
+
 ## 0.3.0
 
 ### Added
