@@ -1,0 +1,87 @@
+// ===== Bootstrap components restyled with Tailwind UI patterns =====
+
+// --- Forms
+.form-control::placeholder { color: $gray-500; }
+.form-check-input:checked { box-shadow: none; }
+.form-select { background-color: var(--#{$prefix}surface); }
+.input-group-text { box-shadow: $tw-shadow-sm; }
+
+// --- Tables: text-sm, header font-semibold emphasis, divide-y
+.table {
+  > thead > tr > th {
+    color: var(--#{$prefix}emphasis-color);
+    font-weight: 600;
+    white-space: nowrap;
+    padding-block: .875rem;
+  }
+  > tbody > tr > * { color: var(--#{$prefix}body-color); }
+}
+
+// --- Tabs: underline style (border-b-2 border-primary text-primary)
+.nav-tabs {
+  --#{$prefix}nav-tabs-link-active-bg: transparent;
+  --#{$prefix}nav-tabs-link-active-color: var(--#{$prefix}primary);
+  --#{$prefix}nav-tabs-link-active-border-color: transparent transparent var(--#{$prefix}primary);
+  --#{$prefix}nav-tabs-link-hover-border-color: transparent transparent var(--#{$prefix}input-border-color);
+  gap: 1.5rem;
+
+  .nav-link {
+    padding: .75rem .25rem;
+    border-width: 0 0 2px;
+    border-radius: 0;
+    margin-bottom: -1px;
+  }
+}
+
+// --- Pills: bg-primary/10 text-primary
+.nav-pills {
+  --#{$prefix}nav-pills-link-active-bg: #{tint-color($primary, 90%)};
+  --#{$prefix}nav-pills-link-active-color: #{shade-color($primary, 20%)};
+  gap: .25rem;
+}
+@include color-mode(dark) {
+  .nav-pills {
+    --#{$prefix}nav-pills-link-active-bg: #{rgba($primary, .2)};
+    --#{$prefix}nav-pills-link-active-color: #{tint-color($primary, 50%)};
+  }
+}
+
+.nav-underline {
+  --#{$prefix}nav-underline-gap: 1.5rem;
+  --#{$prefix}nav-underline-link-active-color: var(--#{$prefix}primary);
+  .nav-link.active { font-weight: 600; }
+}
+
+// --- Pagination: joined buttons with shadow-sm
+.pagination {
+  box-shadow: $tw-shadow-sm;
+  border-radius: $border-radius;
+  width: fit-content;
+}
+.page-link { font-weight: 600; }
+
+// --- Alerts: title text-*-800, body text-*-700
+.alert { font-size: $font-size-base; }
+.alert-heading { font-size: $font-size-base; font-weight: 600; margin-bottom: .25rem; }
+
+// --- Dropdown items: rounded-sm inset look
+.dropdown-menu { padding-inline: .25rem; }
+.dropdown-item { border-radius: $border-radius-sm; display: flex; align-items: center; gap: .5rem; }
+.dropdown-header { font-size: .75rem; font-weight: 600; }
+
+// --- Modal: title text-base font-semibold
+.modal-title { font-size: 1rem; font-weight: 600; color: var(--#{$prefix}emphasis-color); }
+.modal-header { padding-bottom: 0; }
+.modal-footer { border-radius: 0 0 $border-radius-lg $border-radius-lg; }
+.modal-backdrop { backdrop-filter: blur(2px); }
+
+// --- Toast / offcanvas
+.toast-header { border-bottom: 0; padding-bottom: 0; color: var(--#{$prefix}emphasis-color); }
+.offcanvas-title { font-size: 1rem; font-weight: 600; }
+
+// --- List group
+.list-group { box-shadow: $tw-shadow-sm; }
+.list-group-flush { box-shadow: none; }
+
+// --- Progress
+.progress, .progress-stacked { overflow: hidden; }

@@ -1,0 +1,285 @@
+// ===== Design tokens (Bootstrap overrides) =====
+// Visual language follows Tailwind CSS / Tailwind UI: its color palette,
+// 4px spacing rhythm, radius scale (rounded-md/lg/xl), shadow scale,
+// solid focus rings and ring-1 hairlines.
+
+// CSS var prefix: --mi-primary, --mi-body-bg... (avoids clashes with another Bootstrap on the page)
+$prefix: "mi-" !default;
+
+// --- Base colors (Tailwind palette, shade chosen to pass WCAG AA 4.5:1 with white text)
+$blue:   #2563eb !default; // blue-600
+$indigo: #4f46e5 !default; // indigo-600
+$purple: #7c3aed !default; // violet-600
+$pink:   #be185d !default; // pink-700
+$red:    #dc2626 !default; // red-600
+$orange: #c2410c !default; // orange-700
+$yellow: #f59e0b !default; // amber-500 (pairs with dark text)
+$green:  #15803d !default; // green-700
+$teal:   #0f766e !default; // teal-700
+$cyan:   #0e7490 !default; // cyan-700
+
+// Gray scale (Tailwind slate). Bootstrap index → Tailwind shade:
+// 100=slate-50, 200=slate-100, 300=slate-200, 400=slate-300, 500=slate-400,
+// 600=slate-500, 700=slate-600, 800=slate-800, 900=slate-900
+$white:    #fff !default;
+$gray-100: #f8fafc !default;
+$gray-200: #f1f5f9 !default;
+$gray-300: #e2e8f0 !default;
+$gray-400: #cbd5e1 !default;
+$gray-500: #94a3b8 !default;
+$gray-600: #64748b !default;
+$gray-700: #475569 !default;
+$gray-800: #1e293b !default;
+$gray-900: #0f172a !default;
+$black:    #000 !default;
+
+$primary:   $blue !default;
+$secondary: $gray-600 !default;
+$success:   $green !default;
+$info:      $cyan !default;
+$warning:   $yellow !default;
+$danger:    $red !default;
+$light:     $gray-100 !default;
+$dark:      $gray-900 !default;
+
+$min-contrast-ratio: 4.5 !default; // WCAG AA
+$color-contrast-dark: $gray-900 !default;
+
+// --- Globals
+$enable-shadows: true !default;
+$enable-negative-margins: true !default;
+$enable-dark-mode: true !default;
+$color-mode-type: data !default; // dark mode via [data-bs-theme="dark"]
+
+// --- Tailwind shadow scale
+$tw-shadow-sm: 0 1px 2px 0 rgba($black, .05) !default;
+$tw-shadow:    0 1px 3px 0 rgba($black, .1), 0 1px 2px -1px rgba($black, .1) !default;
+$tw-shadow-md: 0 4px 6px -1px rgba($black, .1), 0 2px 4px -2px rgba($black, .1) !default;
+$tw-shadow-lg: 0 10px 15px -3px rgba($black, .1), 0 4px 6px -4px rgba($black, .1) !default;
+$tw-shadow-xl: 0 20px 25px -5px rgba($black, .1), 0 8px 10px -6px rgba($black, .1) !default;
+$tw-ring:      0 0 0 1px rgba($gray-900, .05) !default; // ring-1 ring-slate-900/5
+
+$box-shadow-sm:    $tw-shadow-sm !default;
+$box-shadow:       $tw-shadow-md !default;
+$box-shadow-lg:    $tw-shadow-lg !default;
+$box-shadow-inset: none !default;
+
+// --- Body
+$body-bg: $gray-100 !default;              // slate-50
+$body-color: $gray-700 !default;           // slate-600
+$body-emphasis-color: $gray-900 !default;  // slate-900
+$body-secondary-color: $gray-600 !default; // slate-500
+$body-secondary-bg: $gray-200 !default;
+$body-tertiary-bg: $gray-100 !default;
+$headings-color: $gray-900 !default;
+$link-decoration: none !default;
+$link-hover-decoration: underline !default;
+
+// --- Dark mode (Tailwind dark: slate-900 canvas, white/10 hairlines)
+$body-bg-dark: #0f172a !default;               // slate-900
+$body-color-dark: $gray-400 !default;          // slate-300
+$body-emphasis-color-dark: $white !default;
+$body-secondary-color-dark: $gray-500 !default; // slate-400
+$body-secondary-bg-dark: #1e293b !default;     // slate-800
+$body-tertiary-bg-dark: #172033 !default;      // slate-800/50 over slate-900
+$border-color-dark: rgba($white, .1) !default;
+$border-color-translucent-dark: rgba($white, .1) !default;
+$headings-color-dark: $white !default;
+
+// Own surface tokens (cards, topbar, dropdowns, light sidebar)
+$surface: $white !default;
+$surface-dark: #162032 !default;
+$input-border-light: $gray-400 !default;        // slate-300 (ring-gray-300)
+$input-border-dark: rgba($white, .12) !default;
+$sidebar-bg-dark-mode: #0b1120 !default;
+
+// --- Typography (Tailwind text-sm as UI base)
+$font-family-sans-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !default;
+$font-size-base: .875rem !default; // text-sm  14px
+$font-size-sm: .75rem !default;    // text-xs  12px
+$font-size-lg: 1rem !default;      // text-base 16px
+$line-height-base: 1.4286 !default; // 20px (text-sm leading-5)
+$line-height-sm: 1.3333 !default;   // 16px
+$line-height-lg: 1.5 !default;      // 24px
+$headings-font-weight: 600 !default;
+$headings-line-height: 1.3 !default;
+$h1-font-size: 1.875rem !default; // text-3xl
+$h2-font-size: 1.5rem !default;   // text-2xl
+$h3-font-size: 1.25rem !default;  // text-xl
+$h4-font-size: 1.125rem !default; // text-lg
+$h5-font-size: 1rem !default;     // text-base
+$h6-font-size: .875rem !default;  // text-sm
+$small-font-size: .75rem !default;
+$tracking-tight: -.025em !default;
+
+// --- Borders and radii (rounded-md / lg / xl / 2xl)
+$border-color: $gray-300 !default; // slate-200 dividers
+$border-radius-sm:  .25rem !default;  // rounded
+$border-radius:     .375rem !default; // rounded-md
+$border-radius-lg:  .5rem !default;   // rounded-lg
+$border-radius-xl:  .75rem !default;  // rounded-xl
+$border-radius-xxl: 1rem !default;    // rounded-2xl
+
+// --- Focus (solid 2px ring, Tailwind focus-visible:outline-2)
+$focus-ring-width: 2px !default;
+$focus-ring-opacity: 1 !default;
+$focus-ring-color: $primary !default;
+$input-btn-focus-width: 2px !default;
+$input-btn-focus-color-opacity: 1 !default;
+
+// --- Buttons (px-3 py-2 text-sm font-semibold shadow-sm rounded-md)
+$btn-font-weight: 600 !default;
+$btn-box-shadow: $tw-shadow-sm !default;
+$btn-active-box-shadow: none !default;
+$input-btn-padding-y: .5rem !default;
+$input-btn-padding-x: .75rem !default;
+$input-btn-padding-y-sm: .25rem !default;
+$input-btn-padding-x-sm: .625rem !default;
+$input-btn-padding-y-lg: .625rem !default;
+$input-btn-padding-x-lg: 1rem !default;
+$input-btn-font-size-lg: .875rem !default;
+$btn-border-radius-sm: $border-radius !default;
+$btn-border-radius-lg: $border-radius !default;
+$btn-link-decoration: none !default;
+
+// --- Forms (ring-1 ring-inset ring-gray-300, focus:ring-2 ring-primary)
+$input-bg: var(--#{$prefix}surface) !default;
+$input-border-color: var(--#{$prefix}input-border-color) !default;
+$input-box-shadow: $tw-shadow-sm !default;
+$input-focus-border-color: $primary !default;
+$input-focus-box-shadow: 0 0 0 1px $primary !default;
+$input-placeholder-color: $gray-500 !default;
+$input-border-radius-sm: $border-radius !default;
+$input-border-radius-lg: $border-radius !default;
+$form-label-font-weight: 500 !default;
+$form-label-color: var(--#{$prefix}emphasis-color) !default;
+$form-label-margin-bottom: .375rem !default;
+$form-text-color: var(--#{$prefix}secondary-color) !default;
+$form-check-input-border: 1px solid var(--#{$prefix}input-border-color) !default;
+$form-check-input-border-radius: .25rem !default;
+$form-check-input-focus-box-shadow: 0 0 0 2px var(--#{$prefix}body-bg), 0 0 0 4px $primary !default;
+$form-switch-focus-color: $white !default;
+$input-group-addon-bg: var(--#{$prefix}tertiary-bg) !default;
+$input-group-addon-color: var(--#{$prefix}secondary-color) !default;
+
+// --- Cards (bg-white shadow ring-1 ring-slate-900/5 rounded-lg)
+$card-bg: var(--#{$prefix}surface) !default;
+$card-border-width: 0 !default;
+$card-border-radius: $border-radius-lg !default;
+$card-cap-bg: transparent !default;
+$card-cap-padding-y: 1.25rem !default;
+$card-spacer-y: 1.25rem !default;
+$card-spacer-x: 1.5rem !default;
+$card-box-shadow: $tw-shadow, $tw-ring !default;
+
+// --- Badges (rounded-md px-2 py-1 text-xs font-medium)
+$badge-font-size: .75rem !default;
+$badge-font-weight: 500 !default;
+$badge-padding-y: .25rem !default;
+$badge-padding-x: .5rem !default;
+$badge-border-radius: $border-radius !default;
+
+// --- Alerts (rounded-md p-4, no border)
+$alert-padding-y: 1rem !default;
+$alert-padding-x: 1rem !default;
+$alert-border-width: 0 !default;
+$alert-border-radius: $border-radius !default;
+$alert-link-font-weight: 600 !default;
+
+// --- Tables (divide-y, py-4 px-3, header text-sm font-semibold)
+$table-cell-padding-y: 1rem !default;
+$table-cell-padding-x: .75rem !default;
+$table-cell-padding-y-sm: .5rem !default;
+$table-th-font-weight: 600 !default;
+$table-color: var(--#{$prefix}body-color) !default;
+$table-hover-bg-factor: .03 !default;
+$table-striped-bg-factor: .025 !default;
+
+// --- Dropdowns (rounded-md shadow-lg ring-1 ring-black/5 py-1)
+$dropdown-bg: var(--#{$prefix}surface) !default;
+$dropdown-border-width: 0 !default;
+$dropdown-border-radius: $border-radius !default;
+$dropdown-box-shadow: $tw-shadow-lg, $tw-ring !default;
+$dropdown-padding-y: .25rem !default;
+$dropdown-item-padding-y: .5rem !default;
+$dropdown-item-padding-x: 1rem !default;
+$dropdown-link-color: var(--#{$prefix}body-color) !default;
+$dropdown-link-hover-color: var(--#{$prefix}emphasis-color) !default;
+$dropdown-link-hover-bg: var(--#{$prefix}tertiary-bg) !default;
+$dropdown-link-active-color: var(--#{$prefix}emphasis-color) !default;
+$dropdown-link-active-bg: var(--#{$prefix}secondary-bg) !default;
+$dropdown-header-color: var(--#{$prefix}secondary-color) !default;
+
+// --- Nav / tabs / pagination
+$nav-link-font-weight: 500 !default;
+$nav-link-color: var(--#{$prefix}secondary-color) !default;
+$nav-link-hover-color: var(--#{$prefix}emphasis-color) !default;
+$nav-link-padding-y: .5rem !default;
+$nav-link-padding-x: .75rem !default;
+$nav-pills-border-radius: $border-radius !default;
+$pagination-color: var(--#{$prefix}emphasis-color) !default;
+$pagination-bg: var(--#{$prefix}surface) !default;
+$pagination-border-color: var(--#{$prefix}input-border-color) !default;
+$pagination-hover-bg: var(--#{$prefix}tertiary-bg) !default;
+$pagination-hover-border-color: var(--#{$prefix}input-border-color) !default;
+$pagination-disabled-bg: var(--#{$prefix}surface) !default;
+$pagination-padding-y: .5rem !default;
+$pagination-padding-x: .875rem !default;
+$pagination-padding-y-sm: .25rem !default;
+$pagination-padding-x-sm: .625rem !default;
+$pagination-focus-box-shadow: 0 0 0 2px $primary !default;
+
+// --- Progress (h-2 rounded-full bg-slate-200)
+$progress-height: .5rem !default;
+$progress-bg: var(--#{$prefix}secondary-bg) !default;
+$progress-border-radius: 50rem !default;
+$progress-box-shadow: none !default;
+
+// --- Modal (rounded-lg shadow-xl, backdrop slate-500/75)
+$modal-content-bg: var(--#{$prefix}surface) !default;
+$modal-content-border-width: 0 !default;
+$modal-content-border-radius: $border-radius-lg !default;
+$modal-content-box-shadow-xs: $tw-shadow-xl !default;
+$modal-content-box-shadow-sm-up: $tw-shadow-xl !default;
+$modal-inner-padding: 1.5rem !default;
+$modal-header-border-width: 0 !default;
+$modal-footer-border-width: 0 !default;
+$modal-footer-bg: var(--#{$prefix}tertiary-bg) !default;
+$modal-backdrop-bg: $gray-600 !default;
+$modal-backdrop-opacity: .75 !default;
+
+// --- Overlays
+$toast-background-color: var(--#{$prefix}surface) !default;
+$toast-border-width: 0 !default;
+$toast-border-radius: $border-radius-lg !default;
+$toast-box-shadow: $tw-shadow-lg, $tw-ring !default;
+$toast-header-background-color: transparent !default;
+$tooltip-bg: $gray-900 !default;
+$tooltip-border-radius: $border-radius !default;
+$tooltip-font-size: .75rem !default;
+$tooltip-padding-y: .25rem !default;
+$tooltip-padding-x: .5rem !default;
+$popover-bg: var(--#{$prefix}surface) !default;
+$popover-border-color: var(--#{$prefix}border-color) !default;
+$popover-box-shadow: $tw-shadow-lg !default;
+$popover-border-radius: $border-radius-lg !default;
+$offcanvas-bg-color: var(--#{$prefix}surface) !default;
+$offcanvas-border-width: 0 !default;
+$offcanvas-box-shadow: $tw-shadow-xl !default;
+
+// --- List group
+$list-group-bg: var(--#{$prefix}surface) !default;
+$list-group-item-padding-y: .75rem !default;
+$list-group-item-padding-x: 1rem !default;
+
+// --- Own layout (Tailwind UI application shell)
+$sidebar-width: 16rem !default;           // w-64
+$sidebar-width-collapsed: 5rem !default;  // w-20
+$sidebar-bg: $gray-900 !default;
+$sidebar-color: $gray-500 !default;        // slate-400
+$sidebar-active-color: $white !default;
+$sidebar-active-bg: $gray-800 !default;    // slate-800
+$sidebar-border-color: rgba($white, .05) !default;
+$topbar-height: 4rem !default;             // h-16
+$sidebar-breakpoint: lg !default;          // below this the sidebar becomes off-canvas

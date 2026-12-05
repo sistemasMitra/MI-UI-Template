@@ -1,0 +1,115 @@
+// ===== Toast notifications (Tailwind UI "notification" look) =====
+// Created with MiUI.toast({...}); markup can also be written by hand:
+// <div class="toast-stack toast-stack-top-end">
+//   <div class="toast show toast-success" role="status" style="--mi-toast-duration: 5000ms">
+//     <div class="toast-body"> <span class="toast-icon">svg</span>
+//       <div class="toast-content"><p class="toast-title">Saved</p><p class="toast-message">...</p></div>
+//       <button class="btn-close" aria-label="Close"></button>
+//     </div>
+//     <div class="toast-progress"></div>
+//   </div>
+// </div>
+
+// --- Stack (fixed container per screen corner)
+.toast-stack {
+  --#{$prefix}toast-from-x: -1; // enter/leave direction: -1 from start side, 1 from end side
+  --#{$prefix}toast-from-y: 0;  // -1 slides down from the top (centered stack)
+  position: fixed;
+  z-index: $zindex-toast;
+  display: flex;
+  flex-direction: column;
+  width: 24rem;
+  max-width: 100%;
+  padding: 1rem;
+  pointer-events: none;
+
+  > .toast { pointer-events: auto; width: 100%; margin-bottom: .75rem; }
+}
+
+.toast-stack-top-start    { top: 0; inset-inline-start: 0; }
+.toast-stack-top-end      { top: 0; inset-inline-end: 0; --#{$prefix}toast-from-x: 1; }
+.toast-stack-bottom-start { bottom: 0; inset-inline-start: 0; flex-direction: column-reverse; }
+.toast-stack-bottom-end   { bottom: 0; inset-inline-end: 0; flex-direction: column-reverse; --#{$prefix}toast-from-x: 1; }
+.toast-stack-top-center   { top: 0; left: 50%; transform: translateX(-50%); --#{$prefix}toast-from-x: 0; --#{$prefix}toast-from-y: -1; }
+[dir="rtl"] .toast-stack-top-start, [dir="rtl"] .toast-stack-bottom-start { --#{$prefix}toast-from-x: 1; }
+[dir="rtl"] .toast-stack-top-end, [dir="rtl"] .toast-stack-bottom-end { --#{$prefix}toast-from-x: -1; }
+
+// --- Toast anatomy
+.toast {
+  --#{$prefix}toast-accent: var(--#{$prefix}primary);
+  --#{$prefix}toast-duration: 5000ms;
+  position: relative;
+  overflow: hidden;
+}
+
+.toast-body {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: 1rem;
+  .btn-close { flex-shrink: 0; font-size: .75rem; margin-top: .125rem; }
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  color: var(--#{$prefix}toast-accent);
+  .icon, svg { width: 1.5rem; height: 1.5rem; display: block; }
+}
+
+.toast-content { flex: 1; min-width: 0; padding-top: .125rem; }
+.toast-title   { margin: 0; font-weight: 600; color: var(--#{$prefix}emphasis-color); }
+.toast-message { margin: .25rem 0 0; color: var(--#{$prefix}secondary-color); }
+.toast-title:empty, .toast-message:empty { display: none; }
+
+// Bottom loading bar: fills from start to end in --mi-toast-duration
+.toast-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--#{$prefix}toast-accent);
+  transform-origin: left center;
+  animation: mi-toast-progress var(--#{$prefix}toast-duration) linear forwards;
+  [dir="rtl"] & { transform-origin: right center; }
+}
+// Subtle track behind the bar
+.toast:has(.toast-progress)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--#{$prefix}toast-accent);
+  opacity: .15;
+}
+// Pause the countdown while the user reads (hover or keyboard focus)
+.toast:hover .toast-progress,
+.toast:focus-within .toast-progress { animation-play-state: paused; }
+
+@each $color, $value in $theme-colors {
+  .toast-#{$color} { --#{$prefix}toast-accent: #{$value}; }
+}
+
+// --- Animations
+.toast-enter { animation: mi-toast-in .4s cubic-bezier(.21, 1.02, .73, 1) both; }
+.toast-leave { animation: mi-toast-out .3s cubic-bezier(.06, .71, .55, 1) forwards; }
+
+@keyframes mi-toast-in {
+  from { opacity: 0; transform: translate(calc(var(--#{$prefix}toast-from-x) * (100% + 1rem)), calc(var(--#{$prefix}toast-from-y) * 1rem)) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes mi-toast-out {
+  to { opacity: 0; transform: translate(calc(var(--#{$prefix}toast-from-x) * (100% + 1rem)), calc(var(--#{$prefix}toast-from-y) * 1rem)) scale(.96); }
+}
+@keyframes mi-toast-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+// Reduced motion: fades only (the loading bar keeps running, it's the timer)
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter { animation-name: mi-toast-fade-in; }
+  .toast-leave { animation-name: mi-toast-fade-out; }
+  @keyframes mi-toast-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes mi-toast-fade-out { to { opacity: 0; } }
+}

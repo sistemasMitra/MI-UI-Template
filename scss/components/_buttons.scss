@@ -1,0 +1,91 @@
+// ===== Buttons (Tailwind UI) =====
+
+.btn {
+  // Ring with offset in the button's own color: focus-visible:outline-2 outline-offset-2
+  --#{$prefix}btn-focus-box-shadow: 0 0 0 2px var(--#{$prefix}body-bg), 0 0 0 4px rgba(var(--#{$prefix}btn-focus-shadow-rgb), 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+}
+
+.btn-link {
+  --#{$prefix}btn-box-shadow: none;
+  font-weight: 600;
+}
+
+.btn .icon { width: 1.25rem; height: 1.25rem; margin-inline-start: -.125rem; }
+.btn-sm .icon { width: 1rem; height: 1rem; }
+
+// Square icon-only button: <button class="btn btn-ghost btn-icon">
+.btn-icon {
+  padding-inline: $input-btn-padding-y;
+  .icon { margin: 0; }
+  &.btn-sm { padding-inline: $input-btn-padding-y-sm; }
+}
+
+// White button (Tailwind UI secondary): bg-white ring-1 ring-inset ring-slate-300 hover:bg-slate-50
+.btn-white {
+  --#{$prefix}btn-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}btn-bg: var(--#{$prefix}surface);
+  --#{$prefix}btn-border-color: var(--#{$prefix}input-border-color);
+  --#{$prefix}btn-hover-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}btn-hover-bg: var(--#{$prefix}tertiary-bg);
+  --#{$prefix}btn-hover-border-color: var(--#{$prefix}input-border-color);
+  --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}btn-active-bg: var(--#{$prefix}secondary-bg);
+  --#{$prefix}btn-active-border-color: var(--#{$prefix}input-border-color);
+  --#{$prefix}btn-disabled-color: var(--#{$prefix}secondary-color);
+  --#{$prefix}btn-disabled-bg: var(--#{$prefix}surface);
+  --#{$prefix}btn-disabled-border-color: var(--#{$prefix}input-border-color);
+  --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($primary)};
+}
+
+// Ghost button for toolbar icons
+.btn-ghost {
+  --#{$prefix}btn-color: var(--#{$prefix}secondary-color);
+  --#{$prefix}btn-hover-bg: var(--#{$prefix}tertiary-bg);
+  --#{$prefix}btn-hover-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}btn-active-bg: var(--#{$prefix}secondary-bg);
+  --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
+  --#{$prefix}btn-border-color: transparent;
+  --#{$prefix}btn-hover-border-color: transparent;
+  --#{$prefix}btn-active-border-color: transparent;
+  --#{$prefix}btn-box-shadow: none;
+  --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($primary)};
+}
+
+// Soft buttons: bg-indigo-50 text-indigo-700 hover:bg-indigo-100
+@each $color, $value in $theme-colors {
+  @if $color != "light" and $color != "dark" {
+    .btn-soft-#{$color} {
+      --#{$prefix}btn-color: #{soft-text($value)};
+      --#{$prefix}btn-bg: #{tint-color($value, 90%)};
+      --#{$prefix}btn-border-color: transparent;
+      --#{$prefix}btn-hover-color: #{soft-text($value)};
+      --#{$prefix}btn-hover-bg: #{tint-color($value, 80%)};
+      --#{$prefix}btn-hover-border-color: transparent;
+      --#{$prefix}btn-active-color: #{soft-text($value)};
+      --#{$prefix}btn-active-bg: #{tint-color($value, 70%)};
+      --#{$prefix}btn-active-border-color: transparent;
+      --#{$prefix}btn-disabled-color: #{soft-text($value)};
+      --#{$prefix}btn-disabled-bg: #{tint-color($value, 90%)};
+      --#{$prefix}btn-disabled-border-color: transparent;
+      --#{$prefix}btn-box-shadow: none;
+      --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($value)};
+    }
+
+    @include color-mode(dark) {
+      .btn-soft-#{$color} {
+        --#{$prefix}btn-color: #{tint-color($value, 45%)};
+        --#{$prefix}btn-bg: #{rgba($value, .15)};
+        --#{$prefix}btn-hover-color: #{tint-color($value, 55%)};
+        --#{$prefix}btn-hover-bg: #{rgba($value, .25)};
+        --#{$prefix}btn-active-color: #{tint-color($value, 55%)};
+        --#{$prefix}btn-active-bg: #{rgba($value, .3)};
+        --#{$prefix}btn-disabled-color: #{tint-color($value, 45%)};
+        --#{$prefix}btn-disabled-bg: #{rgba($value, .15)};
+      }
+    }
+  }
+}

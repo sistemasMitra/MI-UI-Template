@@ -1,0 +1,11 @@
+// Colores extra disponibles como .btn-purple, .bg-teal, .text-pink, etc.
+$extra-colors: (
+  "blue": $blue,
+  "indigo": $indigo,
+  "purple": $purple,
+  "pink": $pink,
+  "orange": $orange,
+  "teal": $teal,
+) !default;
+
+$theme-colors: map-merge($theme-colors, $extra-colors);

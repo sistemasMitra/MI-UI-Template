@@ -1,0 +1,66 @@
+// Structure:
+// <div class="page">
+//   <aside class="sidebar">...</aside>
+//   <div class="page-wrapper">
+//     <header class="topbar">...</header>
+//     <main class="page-body"><div class="page-header">...</div> ...</main>
+//   </div>
+// </div>
+
+.page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.page-wrapper {
+  flex: 1;
+  min-width: 0; // prevents overflow from wide tables
+  display: flex;
+  flex-direction: column;
+}
+
+// Tailwind UI main: py-10 px-4 sm:px-6 lg:px-8
+.page-body {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  @include media-breakpoint-down(lg) { padding: 2rem 1.5rem; }
+  @include media-breakpoint-down(sm) { padding: 1.5rem 1rem; }
+}
+
+// Heading: text-2xl/7 font-bold tracking-tight sm:text-3xl
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  .page-pretitle {
+    @include label-caps;
+    color: var(--#{$prefix}secondary-color);
+    margin-bottom: .25rem;
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    letter-spacing: $tracking-tight;
+    color: var(--#{$prefix}emphasis-color);
+    @include media-breakpoint-up(sm) { font-size: 1.875rem; line-height: 2.25rem; }
+  }
+
+  .page-actions {
+    display: flex;
+    gap: .75rem;
+  }
+}
+
+.page-footer {
+  padding: 1.5rem 2rem;
+  font-size: $font-size-sm;
+  color: var(--#{$prefix}secondary-color);
+  border-top: 1px solid var(--#{$prefix}border-color);
+}

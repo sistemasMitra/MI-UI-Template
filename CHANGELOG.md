@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.2.0
+
+### Added
+- Tailwind visual language on top of Bootstrap 5.3: palette, shadow scale, radius scale, solid focus rings, `ring-1` hairlines.
+- `.btn-white`, `.btn-soft-*`, `.sidebar-primary`, `.shadow-md`, `.shadow-xl`, `.ring-1`; `.bg-*-soft` for every theme color.
+- Toast notifications: `MiUI.toast()` / `data-mi-toast`, enter/leave animations, bottom loading bar, optional auto-hide, pause on hover.
+- DataTables 3 add-on (no jQuery) with Responsive, Spanish defaults and card integration (`.dt-card`).
+- Mobile sidebar: visible close button, closes on navigation, scroll lock, focus trap, `aria-expanded`.
+- Submenu style with guide line and active marker.
+- ESM builds (`dist/js/mi-ui.esm.js`, `dist/js/mi-ui.datatables.esm.js`) and `exports` map for Vite/webpack.
+- `templates/` (HTML, Laravel Blade, CodeIgniter 4) and `docs/integration.md`.
+- Component catalog in `docs/index.html`.
+
+### Changed
+- Colors adjusted to pass WCAG AA with white text (`$min-contrast-ratio: 4.5`).
+- `window.MiUI` is created explicitly, so it exists when imported as an ES module.
+- DataTables skin moved from the main bundle to the add-on.
+
+### Removed
+- Dashboard demo (`index.html` now redirects to the catalog).

@@ -1,0 +1,78 @@
+// ===== Global base =====
+
+// Own runtime tokens (light). Dark values live in themes/_dark.scss
+:root,
+[data-bs-theme="light"] {
+  --#{$prefix}surface: #{$surface};
+  --#{$prefix}surface-rgb: #{to-rgb($surface)};
+  --#{$prefix}input-border-color: #{$input-border-light};
+  --#{$prefix}sidebar-breakpoint: #{map-get($grid-breakpoints, $sidebar-breakpoint)};
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01"; // Inter: clearer digits
+}
+
+h1, h2, h3, .h1, .h2, .h3 { letter-spacing: $tracking-tight; }
+
+// Visible focus for keyboard users (Tailwind focus-visible:outline-2 outline-offset-2)
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--#{$prefix}primary);
+  outline-offset: 2px;
+  border-radius: $border-radius-sm;
+}
+
+// Small uppercase eyebrow label
+@mixin label-caps {
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.subheader {
+  @include label-caps;
+  color: var(--#{$prefix}secondary-color);
+}
+
+// Inline SVG icons (Heroicons, Tabler Icons, Lucide...)
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  stroke-width: 1.5;
+  vertical-align: -.25em;
+  flex-shrink: 0;
+}
+
+// ===== Soft color system (Tailwind "50 bg / 700 text / ring 600/20") =====
+@function soft-text($value) {
+  @if lightness($value) > 45% { @return shade-color($value, 45%); }
+  @return shade-color($value, 15%);
+}
+
+@each $color, $value in $theme-colors {
+  @if $color != "light" and $color != "dark" {
+    // <span class="badge badge-soft-success">
+    .badge-soft-#{$color} {
+      color: soft-text($value);
+      background-color: tint-color($value, 90%);
+      box-shadow: inset 0 0 0 1px rgba($value, .2);
+    }
+
+    // <div class="bg-success-soft text-success">
+    .bg-#{$color}-soft { background-color: tint-color($value, 90%) !important; }
+
+    @include color-mode(dark) {
+      .badge-soft-#{$color} {
+        color: tint-color($value, 45%);
+        background-color: rgba($value, .12);
+        box-shadow: inset 0 0 0 1px rgba(tint-color($value, 30%), .25);
+      }
+      .bg-#{$color}-soft { background-color: rgba($value, .15) !important; }
+    }
+  }
+}

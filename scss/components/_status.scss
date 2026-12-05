@@ -1,0 +1,35 @@
+// Status dot (Tailwind UI: dot inside a 20% halo, neutral label)
+// <span class="status status-success">Online</span>
+.status {
+  --#{$prefix}status-color: var(--#{$prefix}secondary-color);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: var(--#{$prefix}body-color);
+
+  &::before {
+    content: "";
+    width: .5rem; height: .5rem;
+    border-radius: 50%;
+    background: var(--#{$prefix}status-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--#{$prefix}status-color) 20%, transparent);
+    flex-shrink: 0;
+  }
+}
+
+@each $color, $value in $theme-colors {
+  .status-#{$color} { --#{$prefix}status-color: #{$value}; }
+}
+
+// "Live" animation: <span class="status status-success status-pulse">
+.status-pulse::before { animation: status-pulse 1.6s infinite; }
+@keyframes status-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--#{$prefix}status-color) 60%, transparent); }
+  70%  { box-shadow: 0 0 0 .375rem transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-pulse::before { animation: none; }
+}

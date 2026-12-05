@@ -1,0 +1,64 @@
+// KPI card (Tailwind UI "stats")
+// <div class="card stat">
+//   <div class="card-body">
+//     <div class="stat-icon bg-primary-soft text-primary">..svg..</div>
+//     <div class="stat-label">Revenue</div>
+//     <div class="stat-value">$12,450</div>
+//     <div class="stat-delta up">8.2%</div>
+//   </div>
+// </div>
+.stat {
+  .card-body { display: grid; gap: .25rem; align-content: start; }
+
+  .stat-icon {
+    width: 3rem; height: 3rem;
+    display: grid; place-items: center;
+    border-radius: $border-radius;
+    margin-bottom: .75rem;
+    .icon { width: 1.5rem; height: 1.5rem; }
+  }
+
+  // dt: text-sm font-medium text-slate-500 truncate
+  .stat-label {
+    font-size: $font-size-base;
+    color: var(--#{$prefix}secondary-color);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // dd: text-3xl font-semibold tracking-tight text-slate-900
+  .stat-value {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    letter-spacing: $tracking-tight;
+    color: var(--#{$prefix}emphasis-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Change pill: inline-flex rounded-full bg-green-100 px-2.5 py-0.5 text-sm font-medium text-green-800
+  .stat-delta {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    margin-top: .25rem;
+    padding: .125rem .625rem;
+    border-radius: 50rem;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    line-height: 1.25rem;
+
+    &.up   { color: soft-text($success); background: tint-color($success, 88%); &::before { content: "▲" / ""; font-size: .65em; } }
+    &.down { color: soft-text($danger);  background: tint-color($danger, 88%);  &::before { content: "▼" / ""; font-size: .65em; } }
+  }
+}
+
+@include color-mode(dark) {
+  .stat .stat-delta {
+    &.up   { color: tint-color($success, 45%); background: rgba($success, .15); }
+    &.down { color: tint-color($danger, 45%);  background: rgba($danger, .15); }
+  }
+}

@@ -1,0 +1,20 @@
+// Dark mode: <html data-bs-theme="dark">
+// Bootstrap derives body/border/secondary colors from the $*-dark tokens in _variables.scss.
+// Here we only set our own tokens and Tailwind's dark treatment (ring-white/10, no shadows).
+@include color-mode(dark) {
+  --#{$prefix}surface: #{$surface-dark};
+  --#{$prefix}surface-rgb: #{to-rgb($surface-dark)};
+  --#{$prefix}input-border-color: #{$input-border-dark};
+
+  .card { --#{$prefix}card-box-shadow: 0 0 0 1px #{rgba($white, .1)}; }
+  .dropdown-menu { --#{$prefix}dropdown-box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
+  .toast { --#{$prefix}toast-box-shadow: #{$tw-shadow-lg}, 0 0 0 1px #{rgba($white, .1)}; }
+  .topbar { box-shadow: none; }
+
+  .sidebar:not(.sidebar-light):not(.sidebar-primary) {
+    --#{$prefix}sidebar-bg: #{$sidebar-bg-dark-mode};
+  }
+
+  .form-control::placeholder { color: $gray-600; }
+  .empty .empty-icon { color: $gray-600; }
+}

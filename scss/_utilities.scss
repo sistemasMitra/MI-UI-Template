@@ -1,0 +1,28 @@
+// Own utilities registered in Bootstrap's Utility API
+$utilities: map-merge(
+  $utilities,
+  (
+    // .fw-medium
+    "font-weight": map-merge(
+      map-get($utilities, "font-weight"),
+      (values: map-merge(map-get(map-get($utilities, "font-weight"), "values"), (medium: 500)))
+    ),
+    // Tailwind shadow scale: .shadow-sm .shadow .shadow-md .shadow-lg .shadow-xl .shadow-none
+    "shadow": map-merge(
+      map-get($utilities, "shadow"),
+      (values: map-merge(map-get(map-get($utilities, "shadow"), "values"), (md: $tw-shadow-md, xl: $tw-shadow-xl)))
+    ),
+    // .ring-1 → hairline ring (ring-1 ring-slate-900/5 in light, white/10 in dark via var)
+    "ring": (
+      property: box-shadow,
+      class: ring,
+      values: (1: 0 0 0 1px var(--#{$prefix}border-color), inset: inset 0 0 0 1px var(--#{$prefix}border-color))
+    ),
+    // .ls-tight / .ls-normal / .ls-wide  (tracking-*)
+    "letter-spacing": (
+      property: letter-spacing,
+      class: ls,
+      values: (tight: $tracking-tight, normal: 0, wide: .05em)
+    ),
+  )
+);

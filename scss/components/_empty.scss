@@ -1,0 +1,24 @@
+// Empty state (Tailwind UI): icon h-12 text-slate-400, title text-sm font-semibold, button mt-6
+// <div class="empty">
+//   <div class="empty-icon">..svg..</div>
+//   <p class="empty-title">No records</p>
+//   <p class="empty-text">Add your first one.</p>
+//   <div class="empty-action"><a class="btn btn-primary">New</a></div>
+// </div>
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+
+  .empty-icon {
+    color: $gray-500;
+    margin-bottom: .5rem;
+    .icon { width: 3rem; height: 3rem; stroke-width: 1; }
+  }
+
+  .empty-title { font-size: $font-size-base; font-weight: 600; color: var(--#{$prefix}emphasis-color); margin-bottom: .25rem; }
+  .empty-text  { color: var(--#{$prefix}secondary-color); max-width: 24rem; margin-bottom: 0; }
+  .empty-action { margin-top: 1.5rem; }
+}

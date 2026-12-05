@@ -1,0 +1,124 @@
+// ===== DataTables skin (Tailwind UI table look) =====
+// Standalone:  <table class="table table-hover" data-mi-datatable>
+// In a card:   <div class="card"><div class="dt-card"><table class="table table-hover card-table" data-mi-datatable>
+
+.dt-container {
+  // Sort arrows: muted, current one in primary
+  --dt-order-arrow_color: var(--#{$prefix}secondary-color);
+  --dt-order-arrow_color-current: var(--#{$prefix}primary);
+  --dt-order-arrow_opacity: .35;
+  --dt-order-arrow_opacity-current: 1;
+  --dt-order-arrow-height: 5px;
+  --dt-order-arrow-width: 8px;
+  --dt-order-arrow-gap: 2px;
+  --dt-order-header_outline-hover: none;
+  --dt-row_background-hover: #{to-rgb($gray-900)};
+  --dt-row_background-selected: #{to-rgb($primary)};
+  --dt-processing-circle_background: #{to-rgb($primary)};
+
+  font-size: $font-size-base;
+
+  // Layout rows: DataTables 3 renders toolbar/footer as plain Bootstrap ".row mt-2"
+  > .row { margin-top: 0 !important; row-gap: .75rem; }
+  > .row:not(.dt-layout-table):first-child { margin-bottom: 1rem; }
+  > .row:not(.dt-layout-table):last-child { margin-top: 1rem !important; }
+
+  // Page length: "[10] por página"
+  .dt-length {
+    color: var(--#{$prefix}secondary-color);
+    label { margin: 0; }
+    select { min-width: 4.5rem; margin-inline-end: .5rem; }
+  }
+
+  // Search with magnifier icon
+  .dt-search {
+    label { margin: 0; }
+    input {
+      margin-inline-start: 0 !important;
+      min-width: 16rem;
+      padding-inline-start: 2.25rem;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3e%3ccircle cx='11' cy='11' r='7'/%3e%3cpath d='m21 21-5-5'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: .75rem center;
+      background-size: 1rem;
+      @include media-breakpoint-down(sm) { min-width: 0; width: 100% !important; }
+    }
+  }
+
+  .dt-info { color: var(--#{$prefix}secondary-color); }
+  .dt-info, .dt-length, .dt-search { padding: 0; }
+
+  .dt-paging {
+    .pagination { margin: 0; --#{$prefix}pagination-font-size: #{$font-size-base}; }
+    .page-item.disabled .page-link { color: var(--#{$prefix}secondary-color); }
+    .ellipsis { padding-inline: .5rem; color: var(--#{$prefix}secondary-color); }
+  }
+
+  // Processing indicator as a floating Tailwind card
+  .dt-processing.card {
+    box-shadow: $tw-shadow-lg, $tw-ring;
+    border-radius: $border-radius-lg;
+  }
+}
+
+// DataTables hardcodes var(--bs-table-bg); map it to the mi- prefix
+table.table.dataTable > :not(caption) > * > * { background-color: var(--#{$prefix}table-bg); }
+
+table.dataTable {
+  > thead > tr > th {
+    color: var(--#{$prefix}emphasis-color);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .15s;
+  }
+  > thead > tr > th.dt-orderable-asc:hover,
+  > thead > tr > th.dt-orderable-desc:hover { color: var(--#{$prefix}primary); }
+  > thead > tr > th:focus-visible { outline: 2px solid var(--#{$prefix}primary); outline-offset: -2px; }
+
+  &.table-hover > tbody > tr:hover > * { box-shadow: inset 0 0 0 9999px var(--#{$prefix}tertiary-bg); }
+
+  // Empty / no results
+  td.dt-empty {
+    padding-block: 3rem;
+    color: var(--#{$prefix}secondary-color);
+    vertical-align: middle;
+  }
+
+  // Responsive: expand control as a primary chevron
+  &.dtr-inline.collapsed > tbody > tr > td.dtr-control::before,
+  &.dtr-inline.collapsed > tbody > tr > th.dtr-control::before {
+    border-color: transparent transparent transparent var(--#{$prefix}primary);
+  }
+  &.dtr-inline.collapsed > tbody > tr.dtr-expanded > td.dtr-control::before,
+  &.dtr-inline.collapsed > tbody > tr.dtr-expanded > th.dtr-control::before {
+    border-color: var(--#{$prefix}primary) transparent transparent transparent;
+  }
+
+  // Responsive: child row details as a definition list
+  > tbody > tr.child > td { background: var(--#{$prefix}tertiary-bg); }
+  > tbody > tr.child ul.dtr-details > li { border-bottom-color: var(--#{$prefix}border-color); padding-block: .5rem; }
+  > tbody > tr.child span.dtr-title { font-weight: 600; color: var(--#{$prefix}emphasis-color); min-width: 8rem; }
+}
+
+// Card-embedded table: toolbar and footer padded like the card, table edge to edge
+.dt-card {
+  padding: 0;
+
+  .dt-container > .row {
+    --#{$prefix}gutter-x: 0;
+    margin: 0 !important;
+    padding: 1rem $card-spacer-x;
+  }
+  .dt-container > .row.dt-layout-table {
+    padding: 0;
+    border-top: 1px solid var(--#{$prefix}border-color);
+  }
+  .dt-container > .row:not(.dt-layout-table):last-child {
+    margin-top: 0 !important;
+    border-top: 1px solid var(--#{$prefix}border-color);
+    background: var(--#{$prefix}tertiary-bg);
+    border-radius: 0 0 $card-border-radius $card-border-radius;
+  }
+  table.dataTable thead th { background: var(--#{$prefix}tertiary-bg); }
+  table.dataTable > tbody > tr:last-child > * { border-bottom: 0; }
+}

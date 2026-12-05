@@ -1,0 +1,68 @@
+/*!
+ * mi-ui v0.1.0 — UI kit basado en Bootstrap 5
+ */
+
+// 1. Funciones de Bootstrap (necesarias para los overrides)
+@import "bootstrap/scss/functions";
+
+// 2. Tus tokens ANTES de las variables de Bootstrap (usan !default)
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+// 3. Mapas
+@import "maps";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "utilities"; // agrega utilidades propias a la Utility API
+
+// 4. Bootstrap: solo lo que se usa (quita lo que no necesites para bajar peso)
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/placeholders";
+@import "bootstrap/scss/helpers";
+
+// 5. Capa propia
+@import "base";
+@import "layout/page";
+@import "layout/sidebar";
+@import "layout/topbar";
+@import "components/buttons";
+@import "components/bootstrap-overrides";
+@import "components/card";
+@import "components/avatar";
+@import "components/stat";
+@import "components/status";
+@import "components/steps";
+@import "components/empty";
+@import "components/toast";
+@import "themes/dark";
+
+// 6. Utilidades siempre al final para que ganen especificidad
+@import "bootstrap/scss/utilities/api";

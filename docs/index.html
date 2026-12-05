@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes · mi-ui</title>
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="../dist/css/mi-ui.min.css">
+  <link rel="stylesheet" href="../dist/css/mi-ui.datatables.min.css">
+  <script>
+    (function () {
+      var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
+      if (m === "auto") m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-bs-theme", m);
+    })();
+  </script>
+  <!-- Estilos exclusivos de esta página de documentación (no forman parte de la librería) -->
+  <style>
+    html { scroll-padding-top: 5rem; }
+    .docs-section { margin-bottom: 3rem; }
+    .docs-section > h2 { margin-bottom: .25rem; }
+    .docs-section > .docs-lead { color: var(--mi-secondary-color); margin-bottom: 1rem; max-width: 48rem; }
+    .docs-example { border: 1px solid var(--mi-border-color); border-radius: .5rem; background: var(--mi-body-bg); margin-bottom: 1.25rem; }
+    .docs-example-title { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .625rem 1rem; border-bottom: 1px solid var(--mi-border-color); font-weight: 600; font-size: .8125rem; }
+    .docs-example-title > .btn:last-child { margin-inline-start: auto; }
+    .docs-preview { padding: 1.25rem; }
+    .docs-preview.docs-flex { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .docs-preview.docs-soft { background: var(--mi-tertiary-bg); }
+    .docs-code { margin: 0; padding: 1rem; max-height: 24rem; overflow: auto; background: var(--mi-tertiary-bg); border-top: 1px solid var(--mi-border-color); font-size: .75rem; border-radius: 0 0 .5rem .5rem; }
+    .docs-classes { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .5rem; }
+    .docs-classes code { font-size: .75rem; padding: .125rem .375rem; border-radius: .25rem; background: var(--mi-tertiary-bg); }
+    .docs-swatch { height: 4rem; border-radius: .5rem; }
+    .docs-frame { position: relative; height: 24rem; border: 1px solid var(--mi-border-color); border-radius: .5rem; overflow: hidden; display: flex; }
+    .docs-frame .sidebar { position: relative; height: 100%; inset: auto; transform: none; }
+    .docs-frame .topbar { position: relative; }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 6h.01M12 12h.01M12 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.4 3.4A1.5 1.5 0 0 1 12 21z"/><path d="M7.5 10.5h.01M12 7.5h.01M16.5 10.5h.01" stroke-width="3"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+</svg>
+
+<div class="page">
+  <!-- ===== Sidebar: índice de la documentación ===== -->
+  <aside class="sidebar">
+    <a href="#" class="sidebar-brand"><span class="brand-logo">M</span><span class="brand-text">mi-ui</span></a>
+    <ul class="sidebar-nav">
+      <li class="sidebar-heading">Fundamentos</li>
+      <li><a class="sidebar-link" href="#colores"><svg class="icon"><use href="#i-palette"/></svg><span>Colores</span></a></li>
+      <li><a class="sidebar-link" href="#tipografia"><svg class="icon"><use href="#i-form"/></svg><span>Tipografía e iconos</span></a></li>
+      <li><a class="sidebar-link" href="#layout"><svg class="icon"><use href="#i-layers"/></svg><span>Layout</span></a></li>
+      <li class="sidebar-heading">Elementos</li>
+      <li><a class="sidebar-link" href="#botones"><svg class="icon"><use href="#i-box"/></svg><span>Botones</span></a></li>
+      <li><a class="sidebar-link" href="#badges"><svg class="icon"><use href="#i-box"/></svg><span>Badges y estados</span></a></li>
+      <li><a class="sidebar-link" href="#avatares"><svg class="icon"><use href="#i-users"/></svg><span>Avatares</span></a></li>
+      <li><a class="sidebar-link" href="#alertas"><svg class="icon"><use href="#i-alert"/></svg><span>Alertas</span></a></li>
+      <li><a class="sidebar-link" href="#formularios"><svg class="icon"><use href="#i-form"/></svg><span>Formularios</span></a></li>
+      <li class="sidebar-heading">Widgets</li>
+      <li><a class="sidebar-link" href="#cards"><svg class="icon"><use href="#i-layers"/></svg><span>Cards</span></a></li>
+      <li><a class="sidebar-link" href="#kpi"><svg class="icon"><use href="#i-chart"/></svg><span>KPI</span><span class="badge badge-soft-primary">widget</span></a></li>
+      <li><a class="sidebar-link" href="#tablas"><svg class="icon"><use href="#i-table"/></svg><span>Tablas</span></a></li>
+      <li><a class="sidebar-link" href="#datatables"><svg class="icon"><use href="#i-table"/></svg><span>Tablas de datos</span><span class="badge badge-soft-success">add-on</span></a></li>
+      <li><a class="sidebar-link" href="#listas"><svg class="icon"><use href="#i-menu"/></svg><span>Listas y progreso</span></a></li>
+      <li><a class="sidebar-link" href="#pasos"><svg class="icon"><use href="#i-check"/></svg><span>Pasos (wizard)</span></a></li>
+      <li><a class="sidebar-link" href="#vacio"><svg class="icon"><use href="#i-inbox"/></svg><span>Estado vacío</span></a></li>
+      <li><a class="sidebar-link" href="#carga"><svg class="icon"><use href="#i-loader"/></svg><span>Carga (placeholders)</span></a></li>
+      <li class="sidebar-heading">Interacción</li>
+      <li><a class="sidebar-link" href="#navegacion"><svg class="icon"><use href="#i-compass"/></svg><span>Navegación</span></a></li>
+      <li><a class="sidebar-link" href="#overlays"><svg class="icon"><use href="#i-message"/></svg><span>Modales y overlays</span></a></li>
+      <li><a class="sidebar-link" href="#javascript"><svg class="icon"><use href="#i-settings"/></svg><span>API JavaScript</span></a></li>
+    </ul>
+    <div class="sidebar-footer small opacity-75">mi-ui v0.1.0 · Bootstrap 5.3</div>
+  </aside>
+
+  <div class="page-wrapper">
+    <header class="topbar">
+      <button class="btn btn-ghost btn-icon" data-mi-toggle="sidebar" aria-label="Alternar menú"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <span class="fw-semibold">Catálogo de componentes</span>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-icon" data-mi-toggle="theme" aria-label="Cambiar tema" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Claro / oscuro"><svg class="icon"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <div class="page-header">
+        <div>
+          <div class="page-pretitle">Documentación</div>
+          <h1 class="page-title">Todo lo que trae mi-ui</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-white" id="docs-toggle-all">Mostrar todo el código</button>
+        </div>
+      </div>
+      <p class="text-secondary mb-4" style="max-width:48rem">
+        Cada bloque muestra el componente en vivo. Con <strong>Ver código</strong> copiás el HTML exacto.
+        Todo funciona en modo claro y oscuro: probá el botón de la luna arriba a la derecha.
+      </p>
+
+      <!-- ============ COLORES ============ -->
+      <section class="docs-section" id="colores">
+        <h2>Colores</h2>
+        <p class="docs-lead">Paleta de Tailwind (tonos elegidos para pasar contraste WCAG AA con texto blanco) + escala slate. Todos generan <code>.btn-*</code>, <code>.bg-*</code>, <code>.text-*</code>, <code>.border-*</code>, <code>.badge-soft-*</code>, <code>.btn-soft-*</code>, <code>.bg-*-soft</code>, <code>.status-*</code> y <code>.card-accent-*</code>.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Semánticos y de acento</div>
+          <div class="docs-preview">
+            <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-lg-6">
+              <div class="col"><div class="docs-swatch bg-primary"></div><div class="small fw-medium mt-1">primary</div><div class="small text-secondary">#2563eb</div></div>
+              <div class="col"><div class="docs-swatch bg-secondary"></div><div class="small fw-medium mt-1">secondary</div><div class="small text-secondary">#64748b</div></div>
+              <div class="col"><div class="docs-swatch bg-success"></div><div class="small fw-medium mt-1">success</div><div class="small text-secondary">#15803d · green-700</div></div>
+              <div class="col"><div class="docs-swatch bg-info"></div><div class="small fw-medium mt-1">info</div><div class="small text-secondary">#0e7490 · cyan-700</div></div>
+              <div class="col"><div class="docs-swatch bg-warning"></div><div class="small fw-medium mt-1">warning</div><div class="small text-secondary">#f59e0b · amber-500</div></div>
+              <div class="col"><div class="docs-swatch bg-danger"></div><div class="small fw-medium mt-1">danger</div><div class="small text-secondary">#dc2626</div></div>
+              <div class="col"><div class="docs-swatch bg-blue"></div><div class="small fw-medium mt-1">blue</div><div class="small text-secondary">#2563eb</div></div>
+              <div class="col"><div class="docs-swatch bg-indigo"></div><div class="small fw-medium mt-1">indigo</div><div class="small text-secondary">#4f46e5</div></div>
+              <div class="col"><div class="docs-swatch bg-purple"></div><div class="small fw-medium mt-1">purple</div><div class="small text-secondary">#7c3aed</div></div>
+              <div class="col"><div class="docs-swatch bg-pink"></div><div class="small fw-medium mt-1">pink</div><div class="small text-secondary">#be185d · pink-700</div></div>
+              <div class="col"><div class="docs-swatch bg-orange"></div><div class="small fw-medium mt-1">orange</div><div class="small text-secondary">#c2410c · orange-700</div></div>
+              <div class="col"><div class="docs-swatch bg-teal"></div><div class="small fw-medium mt-1">teal</div><div class="small text-secondary">#0f766e · teal-700</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Fondos suaves <code>.bg-{color}-soft</code> (todos los colores)</div>
+          <div class="docs-preview docs-flex">
+            <span class="p-3 rounded bg-primary-soft text-primary fw-medium">primary</span>
+            <span class="p-3 rounded bg-success-soft text-success fw-medium">success</span>
+            <span class="p-3 rounded bg-info-soft text-info fw-medium">info</span>
+            <span class="p-3 rounded bg-warning-soft text-warning-emphasis fw-medium">warning</span>
+            <span class="p-3 rounded bg-danger-soft text-danger fw-medium">danger</span>
+            <span class="p-3 rounded bg-indigo-soft text-indigo fw-medium">indigo</span>
+            <span class="p-3 rounded bg-purple-soft text-purple fw-medium">purple</span>
+            <span class="p-3 rounded bg-pink-soft text-pink fw-medium">pink</span>
+            <span class="p-3 rounded bg-orange-soft text-orange fw-medium">orange</span>
+            <span class="p-3 rounded bg-teal-soft text-teal fw-medium">teal</span>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Sombras y radios (escala Tailwind)</div>
+          <div class="docs-preview docs-soft">
+            <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-xl-6 small text-center">
+              <div class="col"><div class="bg-body p-4 rounded-3 shadow-sm">.shadow-sm</div></div>
+              <div class="col"><div class="bg-body p-4 rounded-3 shadow">.shadow</div></div>
+              <div class="col"><div class="bg-body p-4 rounded-3 shadow-md">.shadow-md</div></div>
+              <div class="col"><div class="bg-body p-4 rounded-3 shadow-lg">.shadow-lg</div></div>
+              <div class="col"><div class="bg-body p-4 rounded-3 shadow-xl">.shadow-xl</div></div>
+              <div class="col"><div class="bg-body p-4 rounded-3 ring-1">.ring-1</div></div>
+              <div class="col"><div class="bg-primary-soft p-4 rounded-1">.rounded-1 · 4px</div></div>
+              <div class="col"><div class="bg-primary-soft p-4 rounded">.rounded · 6px</div></div>
+              <div class="col"><div class="bg-primary-soft p-4 rounded-3">.rounded-3 · 8px</div></div>
+              <div class="col"><div class="bg-primary-soft p-4 rounded-4">.rounded-4 · 12px</div></div>
+              <div class="col"><div class="bg-primary-soft p-4 rounded-5">.rounded-5 · 16px</div></div>
+              <div class="col"><div class="bg-primary-soft p-4 rounded-pill">.rounded-pill</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TIPOGRAFÍA ============ -->
+      <section class="docs-section" id="tipografia">
+        <h2>Tipografía e iconos</h2>
+        <p class="docs-lead">Inter a 14px, pensada para pantallas densas. Iconos SVG en línea (Tabler Icons, Lucide) con la clase <code>.icon</code>.</p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Títulos</div>
+              <div class="docs-preview">
+                <h1>Título h1 · 24px</h1>
+                <h2>Título h2 · 20px</h2>
+                <h3>Título h3 · 18px</h3>
+                <h4>Título h4 · 16px</h4>
+                <h5>Título h5 · 14px</h5>
+                <h6 class="mb-0">Título h6 · 12px</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Texto y utilidades</div>
+              <div class="docs-preview">
+                <div class="subheader mb-2">Subheader / etiqueta de sección</div>
+                <p class="mb-2">Texto normal del cuerpo. <a href="#">Un enlace</a>, <strong>negrita</strong>, <code>código</code> y <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+                <p class="text-secondary mb-2">Texto secundario para descripciones y metadatos.</p>
+                <p class="small mb-2">Texto pequeño (<code>.small</code>).</p>
+                <p class="mb-2"><span class="fw-normal">400</span> · <span class="fw-medium">500 .fw-medium</span> · <span class="fw-semibold">600</span> · <span class="fw-bold">700</span></p>
+                <p class="mb-0"><span class="ls-tight">.ls-tight</span> · <span class="ls-normal">.ls-normal</span> · <span class="ls-wide">.ls-wide</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Iconos <code>.icon</code></div>
+          <div class="docs-preview docs-flex">
+            <svg class="icon"><use href="#i-home"/></svg>
+            <svg class="icon text-primary"><use href="#i-users"/></svg>
+            <svg class="icon text-success"><use href="#i-check"/></svg>
+            <svg class="icon text-danger"><use href="#i-trash"/></svg>
+            <svg class="icon text-warning"><use href="#i-alert"/></svg>
+            <svg class="icon fs-3"><use href="#i-chart"/></svg>
+            <svg class="icon fs-1 text-purple"><use href="#i-palette"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LAYOUT ============ -->
+      <section class="docs-section" id="layout">
+        <h2>Layout</h2>
+        <p class="docs-lead">Estructura base de cualquier pantalla: <code>.page</code> → <code>.sidebar</code> + <code>.page-wrapper</code> → <code>.topbar</code> + <code>.page-body</code> + <code>.page-footer</code>. Esta misma página está construida así.</p>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Sidebar oscura (default) con submenú abierto</div>
+              <div class="docs-preview p-0">
+                <div class="docs-frame">
+                  <aside class="sidebar">
+                    <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                    <ul class="sidebar-nav">
+                      <li><a class="sidebar-link" href="#"><svg class="icon"><use href="#i-home"/></svg><span>Inicio</span></a></li>
+                      <li class="sidebar-heading">Sección</li>
+                      <li><a class="sidebar-link" href="#"><svg class="icon"><use href="#i-users"/></svg><span>Usuarios</span><span class="badge bg-primary">3</span></a></li>
+                      <li>
+                        <a class="sidebar-link" href="#menu-demo-dark" data-bs-toggle="collapse" aria-expanded="true" aria-controls="menu-demo-dark"><svg class="icon"><use href="#i-settings"/></svg><span>Configuración</span></a>
+                        <ul class="sidebar-submenu collapse show" id="menu-demo-dark">
+                          <li><a class="sidebar-link" href="#">General</a></li>
+                          <li><a class="sidebar-link active" href="#" aria-current="page">Permisos</a></li>
+                          <li><a class="sidebar-link" href="#">Facturación</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </aside>
+                  <div class="flex-fill bg-body-tertiary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Sidebar clara <code>.sidebar-light</code></div>
+              <div class="docs-preview p-0">
+                <div class="docs-frame">
+                  <aside class="sidebar sidebar-light">
+                    <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                    <ul class="sidebar-nav">
+                      <li><a class="sidebar-link" href="#"><svg class="icon"><use href="#i-home"/></svg><span>Inicio</span></a></li>
+                      <li class="sidebar-heading">Sección</li>
+                      <li><a class="sidebar-link" href="#"><svg class="icon"><use href="#i-users"/></svg><span>Usuarios</span><span class="badge bg-primary">3</span></a></li>
+                      <li>
+                        <a class="sidebar-link" href="#menu-demo-light" data-bs-toggle="collapse" aria-expanded="true" aria-controls="menu-demo-light"><svg class="icon"><use href="#i-settings"/></svg><span>Configuración</span></a>
+                        <ul class="sidebar-submenu collapse show" id="menu-demo-light">
+                          <li><a class="sidebar-link" href="#">General</a></li>
+                          <li><a class="sidebar-link active" href="#" aria-current="page">Permisos</a></li>
+                          <li><a class="sidebar-link" href="#">Facturación</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </aside>
+                  <div class="flex-fill bg-body-tertiary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Sidebar de color <code>.sidebar-primary</code></div>
+          <div class="docs-preview p-0">
+            <div class="docs-frame">
+              <aside class="sidebar sidebar-primary">
+                <a href="#" class="sidebar-brand"><span class="brand-logo">A</span><span class="brand-text">Mi app</span></a>
+                <ul class="sidebar-nav">
+                  <li><a class="sidebar-link active" href="#"><svg class="icon"><use href="#i-home"/></svg><span>Inicio</span></a></li>
+                  <li class="sidebar-heading">Sección</li>
+                  <li><a class="sidebar-link" href="#"><svg class="icon"><use href="#i-users"/></svg><span>Usuarios</span><span class="badge bg-white text-primary">3</span></a></li>
+                      <li>
+                        <a class="sidebar-link" href="#menu-demo-primary" data-bs-toggle="collapse" aria-expanded="false" aria-controls="menu-demo-primary"><svg class="icon"><use href="#i-settings"/></svg><span>Configuración</span></a>
+                        <ul class="sidebar-submenu collapse" id="menu-demo-primary">
+                          <li><a class="sidebar-link" href="#">General</a></li>
+                          <li><a class="sidebar-link" href="#">Permisos</a></li>
+                          <li><a class="sidebar-link" href="#">Facturación</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+              </aside>
+              <div class="flex-fill bg-body-tertiary"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Topbar con búsqueda, acciones y menú de usuario</div>
+          <div class="docs-preview p-0">
+            <header class="topbar">
+              <button class="btn btn-ghost btn-icon" aria-label="Menú"><svg class="icon"><use href="#i-menu"/></svg></button>
+              <input class="form-control topbar-search" type="search" placeholder="Buscar…">
+              <div class="topbar-actions">
+                <button class="btn btn-ghost btn-icon position-relative" aria-label="Notificaciones">
+                  <svg class="icon"><use href="#i-bell"/></svg>
+                  <span class="position-absolute top-0 end-0 mt-1 me-1 p-1 bg-danger rounded-circle"></span>
+                </button>
+                <div class="dropdown">
+                  <a href="#" class="d-flex" data-bs-toggle="dropdown" aria-label="Menú de usuario"><span class="avatar avatar-sm bg-primary-soft text-primary">JP</span></a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#">Perfil</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#">Cerrar sesión</a></li>
+                  </ul>
+                </div>
+              </div>
+            </header>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Encabezado de página <code>.page-header</code></div>
+          <div class="docs-preview">
+            <div class="page-header mb-0">
+              <div>
+                <div class="page-pretitle">Pretítulo</div>
+                <h1 class="page-title">Título de la página</h1>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-white"><svg class="icon"><use href="#i-download"/></svg>Exportar</button>
+                <button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg>Nuevo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-classes">
+          <code>body.sidebar-collapsed</code><code>body.sidebar-open</code><code>.sidebar-submenu</code><code>[data-bs-toggle="collapse"]</code><code>.sidebar-footer</code><code>.page-footer</code><code>[data-mi-toggle="sidebar"]</code>
+        </div>
+      </section>
+
+      <!-- ============ BOTONES ============ -->
+      <section class="docs-section" id="botones">
+        <h2>Botones</h2>
+        <p class="docs-lead">Variantes sólidas y outline para los 12 colores, más el botón fantasma <code>.btn-ghost</code> y el botón de solo icono <code>.btn-icon</code>.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Sólidos</div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-success">Success</button>
+            <button class="btn btn-info">Info</button>
+            <button class="btn btn-warning">Warning</button>
+            <button class="btn btn-danger">Danger</button>
+            <button class="btn btn-indigo">Indigo</button>
+            <button class="btn btn-purple">Purple</button>
+            <button class="btn btn-pink">Pink</button>
+            <button class="btn btn-orange">Orange</button>
+            <button class="btn btn-teal">Teal</button>
+            <button class="btn btn-link">Link</button>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Blanco y suaves <code>.btn-white</code> <code>.btn-soft-*</code></div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-white">White</button>
+            <button class="btn btn-soft-primary">Soft primary</button>
+            <button class="btn btn-soft-success">Soft success</button>
+            <button class="btn btn-soft-warning">Soft warning</button>
+            <button class="btn btn-soft-danger">Soft danger</button>
+            <button class="btn btn-soft-indigo">Soft indigo</button>
+            <button class="btn btn-soft-purple">Soft purple</button>
+            <button class="btn btn-soft-teal">Soft teal</button>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Outline y fantasma</div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-outline-primary">Primary</button>
+            <button class="btn btn-outline-secondary">Secondary</button>
+            <button class="btn btn-outline-success">Success</button>
+            <button class="btn btn-outline-danger">Danger</button>
+            <button class="btn btn-ghost">Ghost</button>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Con icono, solo icono, tamaños y estados</div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg>Crear</button>
+            <button class="btn btn-white"><svg class="icon"><use href="#i-download"/></svg>Descargar</button>
+            <button class="btn btn-primary btn-icon" aria-label="Editar"><svg class="icon"><use href="#i-edit"/></svg></button>
+            <button class="btn btn-outline-danger btn-icon" aria-label="Eliminar"><svg class="icon"><use href="#i-trash"/></svg></button>
+            <button class="btn btn-ghost btn-icon" aria-label="Más opciones"><svg class="icon"><use href="#i-dots"/></svg></button>
+            <span class="vr mx-1"></span>
+            <button class="btn btn-primary btn-sm">Pequeño</button>
+            <button class="btn btn-primary">Normal</button>
+            <button class="btn btn-primary btn-lg">Grande</button>
+            <span class="vr mx-1"></span>
+            <button class="btn btn-primary" disabled>Deshabilitado</button>
+            <button class="btn btn-primary rounded-pill">Píldora</button>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Grupos y dropdown</div>
+          <div class="docs-preview docs-flex">
+            <div class="btn-group" role="group" aria-label="Vista">
+              <button class="btn btn-white active">Día</button>
+              <button class="btn btn-white">Semana</button>
+              <button class="btn btn-white">Mes</button>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary">Guardar</button>
+              <button class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-label="Más acciones"></button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Guardar como borrador</a></li>
+                <li><a class="dropdown-item" href="#">Guardar y duplicar</a></li>
+              </ul>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown">Acciones</button>
+              <ul class="dropdown-menu">
+                <li><h6 class="dropdown-header">Registro</h6></li>
+                <li><a class="dropdown-item" href="#"><svg class="icon me-2"><use href="#i-edit"/></svg>Editar</a></li>
+                <li><a class="dropdown-item" href="#"><svg class="icon me-2"><use href="#i-download"/></svg>Exportar</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#"><svg class="icon me-2"><use href="#i-trash"/></svg>Eliminar</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BADGES ============ -->
+      <section class="docs-section" id="badges">
+        <h2>Badges y estados</h2>
+        <p class="docs-lead">Etiquetas para estados, categorías y contadores. Preferí la versión suave <code>.badge-soft-*</code>: agrega color sin hacer ruido.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Badges suaves <code>.badge-soft-*</code></div>
+          <div class="docs-preview docs-flex">
+            <span class="badge badge-soft-primary">Primary</span>
+            <span class="badge badge-soft-secondary">Secondary</span>
+            <span class="badge badge-soft-success">Activo</span>
+            <span class="badge badge-soft-info">Info</span>
+            <span class="badge badge-soft-warning">Pendiente</span>
+            <span class="badge badge-soft-danger">Vencido</span>
+            <span class="badge badge-soft-indigo">Indigo</span>
+            <span class="badge badge-soft-purple">Purple</span>
+            <span class="badge badge-soft-pink">Pink</span>
+            <span class="badge badge-soft-orange">Orange</span>
+            <span class="badge badge-soft-teal">Teal</span>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Badges sólidos, píldora y en botones</div>
+          <div class="docs-preview docs-flex">
+            <span class="badge bg-primary">Nuevo</span>
+            <span class="badge bg-success">OK</span>
+            <span class="badge bg-danger">Error</span>
+            <span class="badge rounded-pill bg-purple">Píldora</span>
+            <span class="badge rounded-pill badge-soft-success">Píldora suave</span>
+            <button class="btn btn-white">Mensajes <span class="badge bg-danger ms-1">4</span></button>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Indicador de estado <code>.status</code></div>
+          <div class="docs-preview docs-flex gap-3">
+            <span class="status status-success">En línea</span>
+            <span class="status status-warning">Ausente</span>
+            <span class="status status-danger">Caído</span>
+            <span class="status status-secondary">Desconectado</span>
+            <span class="status status-info">Sincronizando</span>
+            <span class="status status-success status-pulse">En vivo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AVATARES ============ -->
+      <section class="docs-section" id="avatares">
+        <h2>Avatares</h2>
+        <p class="docs-lead">Iniciales o imagen, 5 tamaños, forma circular o cuadrada, punto de estado y grupos superpuestos.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Tamaños y colores</div>
+          <div class="docs-preview docs-flex">
+            <span class="avatar avatar-xs">XS</span>
+            <span class="avatar avatar-sm">SM</span>
+            <span class="avatar">MD</span>
+            <span class="avatar avatar-md bg-primary-soft text-primary">AB</span>
+            <span class="avatar avatar-lg bg-success-soft text-success">CD</span>
+            <span class="avatar avatar-xl bg-purple text-white">EF</span>
+            <span class="avatar avatar-lg avatar-rounded bg-warning-soft text-warning">GH</span>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Con estado y en grupo</div>
+          <div class="docs-preview docs-flex gap-4">
+            <span class="avatar">JP<span class="avatar-status bg-success"></span></span>
+            <span class="avatar">AL<span class="avatar-status bg-warning"></span></span>
+            <span class="avatar">RS<span class="avatar-status bg-secondary"></span></span>
+            <div class="avatar-list">
+              <span class="avatar bg-primary-soft text-primary">JP</span>
+              <span class="avatar bg-success-soft text-success">AL</span>
+              <span class="avatar bg-danger-soft text-danger">RS</span>
+              <span class="avatar">+5</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="avatar bg-info-soft text-info">LM</span>
+              <div class="lh-sm"><div class="fw-medium">Laura Méndez</div><div class="small text-secondary">laura@ejemplo.com</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ALERTAS ============ -->
+      <section class="docs-section" id="alertas">
+        <h2>Alertas</h2>
+        <p class="docs-lead">Mensajes en línea. Se pueden cerrar con <code>.alert-dismissible</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example-title">Variantes</div>
+          <div class="docs-preview">
+            <div class="alert alert-success d-flex gap-2" role="alert"><svg class="icon"><use href="#i-check"/></svg><div><strong>Guardado.</strong> Los cambios se aplicaron correctamente.</div></div>
+            <div class="alert alert-info d-flex gap-2" role="alert"><svg class="icon"><use href="#i-info"/></svg><div>Hay una nueva versión disponible.</div></div>
+            <div class="alert alert-warning d-flex gap-2" role="alert"><svg class="icon"><use href="#i-alert"/></svg><div>Tu suscripción vence en 3 días.</div></div>
+            <div class="alert alert-danger alert-dismissible fade show mb-0" role="alert">
+              <strong>Error.</strong> No se pudo conectar con el servidor.
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FORMULARIOS ============ -->
+      <section class="docs-section" id="formularios">
+        <h2>Formularios</h2>
+        <p class="docs-lead">Todos los controles de Bootstrap con el estilo de mi-ui: compactos, borde fino y anillo de foco azul.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Controles básicos</div>
+          <div class="docs-preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="f-name">Nombre</label>
+                <input class="form-control" id="f-name" placeholder="Juan Pérez">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="f-role">Rol</label>
+                <select class="form-select" id="f-role"><option>Administrador</option><option>Editor</option><option>Lector</option></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="f-mail">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text"><svg class="icon"><use href="#i-mail"/></svg></span>
+                  <input class="form-control" id="f-mail" type="email" placeholder="correo@ejemplo.com">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="f-price">Precio</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input class="form-control" id="f-price" type="number" placeholder="0.00">
+                  <span class="input-group-text">MXN</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="f-notes">Notas</label>
+                <textarea class="form-control" id="f-notes" rows="2" placeholder="Opcional"></textarea>
+                <div class="form-text">Máximo 500 caracteres.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="f-file">Archivo</label>
+                <input class="form-control" id="f-file" type="file">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="f-range">Rango</label>
+                <input class="form-range" id="f-range" type="range">
+              </div>
+              <div class="col-md-6">
+                <input class="form-control form-control-sm mb-2" placeholder=".form-control-sm">
+                <input class="form-control form-control-lg" placeholder=".form-control-lg">
+              </div>
+              <div class="col-md-6">
+                <input class="form-control mb-2" placeholder="Deshabilitado" disabled>
+                <input class="form-control" value="Solo lectura" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Checks, radios y switches</div>
+              <div class="docs-preview">
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c1" checked><label class="form-check-label" for="c1">Recibir notificaciones</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c2"><label class="form-check-label" for="c2">Acepto los términos</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="r" id="r1" checked><label class="form-check-label" for="r1">Mensual</label></div>
+                <div class="form-check mb-3"><input class="form-check-input" type="radio" name="r" id="r2"><label class="form-check-label" for="r2">Anual</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s1" checked><label class="form-check-label" for="s1">Modo mantenimiento</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s2"><label class="form-check-label" for="s2">Autenticación en dos pasos</label></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Validación y etiquetas flotantes</div>
+              <div class="docs-preview">
+                <div class="mb-3">
+                  <input class="form-control is-valid" value="usuario_valido" aria-label="Usuario válido">
+                  <div class="valid-feedback">Disponible.</div>
+                </div>
+                <div class="mb-3">
+                  <input class="form-control is-invalid" value="correo@" aria-label="Email inválido">
+                  <div class="invalid-feedback">Ingresá un email válido.</div>
+                </div>
+                <div class="form-floating">
+                  <input class="form-control" id="ff1" placeholder="Empresa">
+                  <label for="ff1">Empresa (etiqueta flotante)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CARDS ============ -->
+      <section class="docs-section" id="cards">
+        <h2>Cards</h2>
+        <p class="docs-lead">El contenedor principal de cualquier widget. Encabezado con acciones, franja de color superior y tablas pegadas al borde.</p>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-xl-4">
+            <div class="docs-example">
+              <div class="docs-example-title">Básica con acciones</div>
+              <div class="docs-preview docs-soft">
+                <div class="card">
+                  <div class="card-header">
+                    <div><h3 class="card-title">Título</h3><div class="card-subtitle small">Subtítulo opcional</div></div>
+                    <div class="card-actions">
+                      <button class="btn btn-ghost btn-icon btn-sm" aria-label="Más"><svg class="icon"><use href="#i-dots"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="card-body">Contenido de la card. Cualquier cosa va acá.</div>
+                  <div class="card-footer d-flex justify-content-end gap-2">
+                    <button class="btn btn-sm btn-white">Cancelar</button>
+                    <button class="btn btn-sm btn-primary">Guardar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div class="docs-example">
+              <div class="docs-example-title">Franja de color <code>.card-accent-*</code></div>
+              <div class="docs-preview docs-soft">
+                <div class="card card-accent-primary mb-3"><div class="card-body"><div class="subheader">Primary</div>Destaca la card.</div></div>
+                <div class="card card-accent-success mb-3"><div class="card-body"><div class="subheader">Success</div>Algo salió bien.</div></div>
+                <div class="card card-accent-danger"><div class="card-body"><div class="subheader">Danger</div>Requiere atención.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 col-xl-4">
+            <div class="docs-example">
+              <div class="docs-example-title">Actividad reciente</div>
+              <div class="docs-preview docs-soft">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title">Actividad</h3><div class="card-actions"><a href="#" class="small">Ver todo</a></div></div>
+                  <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex gap-2 align-items-center"><span class="avatar avatar-sm bg-primary-soft text-primary">JP</span><div class="small flex-fill"><strong>Juan</strong> creó un registro<div class="text-secondary">hace 5 min</div></div></div>
+                    <div class="list-group-item d-flex gap-2 align-items-center"><span class="avatar avatar-sm bg-success-soft text-success">AL</span><div class="small flex-fill"><strong>Ana</strong> aprobó una solicitud<div class="text-secondary">hace 1 h</div></div></div>
+                    <div class="list-group-item d-flex gap-2 align-items-center"><span class="avatar avatar-sm bg-danger-soft text-danger">RS</span><div class="small flex-fill"><strong>Raúl</strong> eliminó un archivo<div class="text-secondary">ayer</div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ KPI ============ -->
+      <section class="docs-section" id="kpi">
+        <h2>Widgets KPI <code class="fs-6">.stat</code></h2>
+        <p class="docs-lead">Tarjeta de métrica: icono con fondo suave, etiqueta, valor grande con cifras alineadas y variación ▲/▼.</p>
+        <div class="docs-example">
+          <div class="docs-example-title">Variantes</div>
+          <div class="docs-preview docs-soft">
+            <div class="row g-3">
+              <div class="col-sm-6 col-xl-3">
+                <div class="card stat"><div class="card-body">
+                  <div class="stat-icon bg-primary-soft text-primary"><svg class="icon"><use href="#i-chart"/></svg></div>
+                  <div class="stat-label">Métrica principal</div>
+                  <div class="stat-value">48,250</div>
+                  <div class="d-flex align-items-center gap-2"><span class="stat-delta up">12.5%</span><span class="small text-secondary">vs periodo anterior</span></div>
+                </div></div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card stat"><div class="card-body">
+                  <div class="stat-icon bg-danger-soft text-danger"><svg class="icon"><use href="#i-users"/></svg></div>
+                  <div class="stat-label">Bajas</div>
+                  <div class="stat-value">134</div>
+                  <div class="d-flex align-items-center gap-2"><span class="stat-delta down">4.1%</span><span class="small text-secondary">vs periodo anterior</span></div>
+                </div></div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card stat card-accent-success"><div class="card-body">
+                  <div class="stat-label">Sin icono + franja</div>
+                  <div class="stat-value">98.7%</div>
+                  <div class="progress mt-2" style="height:.375rem" role="progressbar" aria-label="Objetivo" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:98%"></div></div>
+                </div></div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="card stat"><div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div class="stat-label">Con estado</div>
+                    <span class="status status-success status-pulse">En vivo</span>
+                  </div>
+                  <div class="stat-value">27</div>
+                  <div class="small text-secondary">usuarios conectados</div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TABLAS ============ -->
+      <section class="docs-section" id="tablas">
+        <h2>Tablas</h2>
+        <p class="docs-lead">Con <code>.card-table</code> la tabla se pega al borde de la card, con encabezado gris claro y separadores finos (estilo Tailwind UI). Para tablas con búsqueda y paginación hay skin para DataTables (<code>.dt-card</code>).</p>
+        <div class="docs-example">
+          <div class="docs-example-title">Tabla en card</div>
+          <div class="docs-preview docs-soft">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Usuarios</h3>
+                <div class="card-actions">
+                  <input class="form-control form-control-sm" type="search" placeholder="Filtrar…" aria-label="Filtrar">
+                  <button class="btn btn-sm btn-primary"><svg class="icon"><use href="#i-plus"/></svg>Agregar</button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover card-table align-middle">
+                  <thead><tr><th><input class="form-check-input" type="checkbox" aria-label="Seleccionar todo"></th><th>Nombre</th><th>Rol</th><th>Estado</th><th class="text-end">Uso</th><th></th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><input class="form-check-input" type="checkbox" aria-label="Seleccionar"></td>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm bg-primary-soft text-primary">JP</span><div class="lh-sm"><div class="fw-medium">Juan Pérez</div><div class="small text-secondary">juan@ejemplo.com</div></div></div></td>
+                      <td>Administrador</td>
+                      <td><span class="badge badge-soft-success">Activo</span></td>
+                      <td class="text-end font-monospace">82%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><input class="form-check-input" type="checkbox" aria-label="Seleccionar"></td>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm bg-info-soft text-info">AL</span><div class="lh-sm"><div class="fw-medium">Ana López</div><div class="small text-secondary">ana@ejemplo.com</div></div></div></td>
+                      <td>Editor</td>
+                      <td><span class="badge badge-soft-warning">Invitado</span></td>
+                      <td class="text-end font-monospace">41%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><input class="form-check-input" type="checkbox" aria-label="Seleccionar"></td>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm">RS</span><div class="lh-sm"><div class="fw-medium">Raúl Soto</div><div class="small text-secondary">raul@ejemplo.com</div></div></div></td>
+                      <td>Lector</td>
+                      <td><span class="badge badge-soft-secondary">Suspendido</span></td>
+                      <td class="text-end font-monospace">3%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer d-flex align-items-center justify-content-between">
+                <span class="small text-secondary">Mostrando 1–3 de 48</span>
+                <ul class="pagination pagination-sm m-0">
+                  <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DATATABLES ============ -->
+      <section class="docs-section" id="datatables">
+        <h2>Tablas de datos <code class="fs-6">DataTables</code></h2>
+        <p class="docs-lead">Complemento opcional con búsqueda, orden, paginación y modo responsive (DataTables 3, sin jQuery). Agregá <code>mi-ui.datatables.min.css</code> después de <code>mi-ui.min.css</code> y <code>mi-ui.datatables.min.js</code> después de <code>mi-ui.min.js</code>. Textos en español por defecto.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">En card, declarativa <code>data-mi-datatable</code></div>
+          <div class="docs-preview docs-soft">
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">Usuarios</h3><div class="card-subtitle small">Ordená haciendo clic en los encabezados</div></div>
+                <div class="card-actions"><button class="btn btn-sm btn-primary"><svg class="icon"><use href="#i-plus"/></svg>Agregar</button></div>
+              </div>
+              <div class="dt-card">
+                <table class="table table-hover card-table align-middle w-100" data-mi-datatable='{"pageLength": 5, "lengthMenu": [5, 10, 25]}'>
+                  <thead><tr><th>Nombre</th><th>Rol</th><th>Estado</th><th>Alta</th><th class="text-end">Uso</th><th data-orderable="false"><span class="visually-hidden">Acciones</span></th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-primary">JP</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Juan Pérez</div><div class="small text-secondary">juan@ejemplo.com</div></div></div></td>
+                      <td>Administrador</td>
+                      <td><span class="badge badge-soft-success">Activo</span></td>
+                      <td data-order="2024-01-15">15/01/2024</td>
+                      <td class="text-end font-monospace" data-order="82">82%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Juan Pérez"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-purple">AL</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Ana López</div><div class="small text-secondary">ana@ejemplo.com</div></div></div></td>
+                      <td>Editora</td>
+                      <td><span class="badge badge-soft-warning">Invitada</span></td>
+                      <td data-order="2024-03-02">02/03/2024</td>
+                      <td class="text-end font-monospace" data-order="41">41%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Ana López"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-secondary">RS</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Raúl Soto</div><div class="small text-secondary">raul@ejemplo.com</div></div></div></td>
+                      <td>Lector</td>
+                      <td><span class="badge badge-soft-secondary">Suspendido</span></td>
+                      <td data-order="2023-11-20">20/11/2023</td>
+                      <td class="text-end font-monospace" data-order="3">3%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Raúl Soto"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-info">LM</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Laura Méndez</div><div class="small text-secondary">laura@ejemplo.com</div></div></div></td>
+                      <td>Editora</td>
+                      <td><span class="badge badge-soft-success">Activa</span></td>
+                      <td data-order="2024-05-11">11/05/2024</td>
+                      <td class="text-end font-monospace" data-order="67">67%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Laura Méndez"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-success">CR</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Carlos Ruiz</div><div class="small text-secondary">carlos@ejemplo.com</div></div></div></td>
+                      <td>Soporte</td>
+                      <td><span class="badge badge-soft-success">Activo</span></td>
+                      <td data-order="2023-08-09">09/08/2023</td>
+                      <td class="text-end font-monospace" data-order="95">95%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Carlos Ruiz"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-danger">ST</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Sofía Torres</div><div class="small text-secondary">sofia@ejemplo.com</div></div></div></td>
+                      <td>Administradora</td>
+                      <td><span class="badge badge-soft-success">Activa</span></td>
+                      <td data-order="2022-12-01">01/12/2022</td>
+                      <td class="text-end font-monospace" data-order="73">73%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Sofía Torres"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-orange">DH</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Diego Herrera</div><div class="small text-secondary">diego@ejemplo.com</div></div></div></td>
+                      <td>Lector</td>
+                      <td><span class="badge badge-soft-danger">Bloqueado</span></td>
+                      <td data-order="2024-02-18">18/02/2024</td>
+                      <td class="text-end font-monospace" data-order="0">0%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Diego Herrera"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-teal">VC</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Valeria Cruz</div><div class="small text-secondary">valeria@ejemplo.com</div></div></div></td>
+                      <td>Editora</td>
+                      <td><span class="badge badge-soft-success">Activa</span></td>
+                      <td data-order="2024-06-27">27/06/2024</td>
+                      <td class="text-end font-monospace" data-order="58">58%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Valeria Cruz"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-indigo">MÁ</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Miguel Ángel Rosas</div><div class="small text-secondary">miguel@ejemplo.com</div></div></div></td>
+                      <td>Soporte</td>
+                      <td><span class="badge badge-soft-warning">Invitado</span></td>
+                      <td data-order="2024-07-03">03/07/2024</td>
+                      <td class="text-end font-monospace" data-order="12">12%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Miguel Ángel Rosas"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-pink">FG</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Fernanda Gil</div><div class="small text-secondary">fernanda@ejemplo.com</div></div></div></td>
+                      <td>Lectora</td>
+                      <td><span class="badge badge-soft-success">Activa</span></td>
+                      <td data-order="2023-04-14">14/04/2023</td>
+                      <td class="text-end font-monospace" data-order="36">36%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Fernanda Gil"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-primary">JN</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Jorge Navarro</div><div class="small text-secondary">jorge@ejemplo.com</div></div></div></td>
+                      <td>Administrador</td>
+                      <td><span class="badge badge-soft-success">Activo</span></td>
+                      <td data-order="2021-09-30">30/09/2021</td>
+                      <td class="text-end font-monospace" data-order="88">88%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Jorge Navarro"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm badge-soft-purple">PR</span><div class="lh-sm"><div class="fw-medium text-body-emphasis">Paola Ríos</div><div class="small text-secondary">paola@ejemplo.com</div></div></div></td>
+                      <td>Lectora</td>
+                      <td><span class="badge badge-soft-secondary">Suspendida</span></td>
+                      <td data-order="2023-01-22">22/01/2023</td>
+                      <td class="text-end font-monospace" data-order="5">5%</td>
+                      <td class="text-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Editar Paola Ríos"><svg class="icon"><use href="#i-edit"/></svg></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Desde datos JS <code>MiUI.dataTable()</code></div>
+          <div class="docs-preview">
+            <table class="table table-hover align-middle w-100" id="dt-js"></table>
+          </div>
+          <pre class="docs-code docs-code-static"><code>MiUI.dataTable("#dt-js", {
+  data: rows,                       // o ajax: "/api/registros"
+  columns: [
+    { title: "Folio", data: "id" },
+    { title: "Cliente", data: "name" },
+    { title: "Estado", data: "status",
+      render: (v) =&gt; `&lt;span class="badge badge-soft-${v.color}"&gt;${v.label}&lt;/span&gt;` },
+    { title: "Monto", data: "amount", className: "text-end",
+      render: DataTable.render.number(",", ".", 2, "$") },
+  ],
+  order: [[0, "desc"]],
+});</code></pre>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Sin datos</div>
+          <div class="docs-preview">
+            <table class="table w-100" data-mi-datatable='{"searching": false, "paging": false, "info": false}'>
+              <thead><tr><th>Archivo</th><th>Tamaño</th><th>Subido</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="docs-classes">
+          <code>data-mi-datatable</code><code>data-mi-datatable='{json}'</code><code>.dt-card</code><code>th[data-orderable="false"]</code><code>td[data-order]</code><code>MiUI.dataTable(el, opts)</code><code>MiUI.languageEs</code><code>window.DataTable</code>
+        </div>
+      </section>
+
+      <!-- ============ LISTAS Y PROGRESO ============ -->
+      <section class="docs-section" id="listas">
+        <h2>Listas y progreso</h2>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">List group</div>
+              <div class="docs-preview">
+                <ul class="list-group">
+                  <li class="list-group-item d-flex justify-content-between align-items-center">Bandeja de entrada <span class="badge bg-primary rounded-pill">14</span></li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center active" aria-current="true">Seleccionado <span class="badge bg-white text-primary rounded-pill">2</span></li>
+                  <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Con acción <span class="status status-success">OK</span></li>
+                  <li class="list-group-item disabled">Deshabilitado</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Barras de progreso</div>
+              <div class="docs-preview">
+                <div class="d-flex justify-content-between small mb-1"><span>Almacenamiento</span><span class="text-secondary">65%</span></div>
+                <div class="progress mb-3" role="progressbar" aria-label="Almacenamiento" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:65%"></div></div>
+                <div class="progress mb-3" style="height:.375rem" role="progressbar" aria-label="Fina" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width:40%"></div></div>
+                <div class="progress mb-3" role="progressbar" aria-label="Rayada" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width:75%"></div></div>
+                <div class="progress-stacked">
+                  <div class="progress" role="progressbar" aria-label="Segmento A" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" style="width:30%"><div class="progress-bar"></div></div>
+                  <div class="progress" role="progressbar" aria-label="Segmento B" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="width:20%"><div class="progress-bar bg-purple"></div></div>
+                  <div class="progress" role="progressbar" aria-label="Segmento C" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" style="width:15%"><div class="progress-bar bg-teal"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PASOS ============ -->
+      <section class="docs-section" id="pasos">
+        <h2>Pasos (wizard) <code class="fs-6">.steps</code></h2>
+        <p class="docs-lead">Muestra en qué etapa está un proceso. Marcá cada paso con <code>.done</code> o <code>.active</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example-title">Proceso de 4 pasos</div>
+          <div class="docs-preview">
+            <ol class="steps">
+              <li class="step done">Cuenta</li>
+              <li class="step done">Perfil</li>
+              <li class="step active">Preferencias</li>
+              <li class="step">Confirmar</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VACÍO ============ -->
+      <section class="docs-section" id="vacio">
+        <h2>Estado vacío <code class="fs-6">.empty</code></h2>
+        <p class="docs-lead">Para listas, tablas o búsquedas sin resultados. Siempre con una acción que lleve al usuario a algún lado.</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Sin registros</div>
+              <div class="docs-preview">
+                <div class="empty">
+                  <div class="empty-icon"><svg class="icon"><use href="#i-inbox"/></svg></div>
+                  <p class="empty-title">Todavía no hay registros</p>
+                  <p class="empty-text">Cuando agregues el primero, aparecerá aquí.</p>
+                  <div class="empty-action"><button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg>Agregar</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Búsqueda sin resultados</div>
+              <div class="docs-preview">
+                <div class="empty">
+                  <div class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></div>
+                  <p class="empty-title">Sin resultados</p>
+                  <p class="empty-text">Probá con otros términos o quitá los filtros.</p>
+                  <div class="empty-action"><button class="btn btn-white">Limpiar filtros</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CARGA ============ -->
+      <section class="docs-section" id="carga">
+        <h2>Carga (placeholders)</h2>
+        <p class="docs-lead">Esqueletos mientras llega la información. Usá <code>.placeholder-glow</code> o <code>.placeholder-wave</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example-title">Card cargando</div>
+          <div class="docs-preview docs-soft">
+            <div class="card" aria-hidden="true" style="max-width:22rem">
+              <div class="card-body placeholder-glow">
+                <span class="placeholder col-6 mb-2"></span>
+                <span class="placeholder placeholder-lg col-8 mb-3"></span>
+                <span class="placeholder col-4"></span>
+                <span class="placeholder col-7"></span>
+                <span class="placeholder col-10"></span>
+                <a class="btn btn-primary disabled placeholder col-4 mt-2" tabindex="-1"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NAVEGACIÓN ============ -->
+      <section class="docs-section" id="navegacion">
+        <h2>Navegación</h2>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Tabs</div>
+              <div class="docs-preview">
+                <ul class="nav nav-tabs" role="tablist">
+                  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" type="button" role="tab">General</button></li>
+                  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" type="button" role="tab">Seguridad</button></li>
+                  <li class="nav-item" role="presentation"><button class="nav-link" disabled>Deshabilitado</button></li>
+                </ul>
+                <div class="tab-content pt-3">
+                  <div class="tab-pane fade show active" id="t1" role="tabpanel">Contenido de la pestaña General.</div>
+                  <div class="tab-pane fade" id="t2" role="tabpanel">Contenido de la pestaña Seguridad.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Pills y underline</div>
+              <div class="docs-preview">
+                <ul class="nav nav-pills mb-3">
+                  <li class="nav-item"><a class="nav-link active" href="#">Todos</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Activos</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Archivados</a></li>
+                </ul>
+                <ul class="nav nav-underline">
+                  <li class="nav-item"><a class="nav-link active" href="#">Resumen</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Detalle</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Historial</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Breadcrumb</div>
+              <div class="docs-preview">
+                <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0">
+                  <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+                  <li class="breadcrumb-item"><a href="#">Sección</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Página actual</li>
+                </ol></nav>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Paginación</div>
+              <div class="docs-preview">
+                <ul class="pagination mb-0">
+                  <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#">›</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OVERLAYS ============ -->
+      <section class="docs-section" id="overlays">
+        <h2>Modales y overlays</h2>
+        <p class="docs-lead">Modal, panel lateral (offcanvas), notificaciones toast, tooltips y popovers. Los tooltips y popovers se inicializan solos.</p>
+        <div class="docs-example">
+          <div class="docs-example-title">Disparadores</div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal">Abrir modal</button>
+            <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmModal">Confirmar eliminación</button>
+            <button class="btn btn-white" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">Abrir panel lateral</button>
+            <button class="btn btn-white" data-bs-toggle="tooltip" title="Soy un tooltip">Tooltip</button>
+            <button class="btn btn-white" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Contenido más largo que un tooltip.">Popover</button>
+          </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example-title">Notificaciones toast <code>data-mi-toast</code></div>
+          <div class="docs-preview docs-flex">
+            <button class="btn btn-soft-success" data-mi-toast='{"title":"Cambios guardados","message":"El registro se actualizó correctamente.","variant":"success"}'>Éxito</button>
+            <button class="btn btn-soft-danger" data-mi-toast='{"title":"No se pudo guardar","message":"Revisá tu conexión e intentá de nuevo.","variant":"danger"}'>Error</button>
+            <button class="btn btn-soft-warning" data-mi-toast='{"title":"Sesión por expirar","message":"Tu sesión se cerrará en 5 minutos.","variant":"warning"}'>Advertencia</button>
+            <button class="btn btn-soft-info" data-mi-toast='{"title":"Nueva versión","message":"Hay una actualización disponible.","variant":"info"}'>Info</button>
+            <span class="vr mx-1"></span>
+            <button class="btn btn-white" data-mi-toast='{"title":"Requiere atención","message":"Este aviso se queda hasta que lo cierres.","variant":"primary","autohide":false}'>Sin auto-cierre</button>
+            <button class="btn btn-white" data-mi-toast='{"title":"Exportando…","message":"Barra de carga de 10 s. Pasá el mouse para pausarla.","variant":"primary","duration":10000}'>10 segundos</button>
+            <button class="btn btn-white" data-mi-toast='{"title":"Otra posición","message":"position: top-start","variant":"success","position":"top-start"}'>Arriba a la izquierda</button>
+            <button class="btn btn-white" data-mi-toast='{"title":"Otra posición","message":"position: bottom-end","variant":"info","position":"bottom-end"}'>Abajo a la derecha</button>
+          </div>
+          <pre class="docs-code docs-code-static"><code>// Aparece arriba a la derecha, con barra de carga y cierre automático (5 s)
+MiUI.toast({ title: "Cambios guardados", message: "El registro se actualizó.", variant: "success" });
+
+// Atajos por variante
+MiUI.toast.danger("Revisá tu conexión.", { title: "No se pudo guardar" });
+
+// Opciones
+MiUI.toast({
+  message: "Se queda hasta que lo cierres",
+  autohide: false,        // la barra se llena y el toast no se cierra solo
+  duration: 8000,         // duración de la barra / auto-cierre en ms
+  position: "top-end",    // top-end | top-start | top-center | bottom-start | bottom-end
+  progress: true,         // barra de carga inferior
+  dismissible: true,      // botón de cerrar
+});
+
+// Cambiar valores por defecto para toda la app
+MiUI.toast.defaults.duration = 4000;
+
+// Cerrar por código
+const t = MiUI.toast("Procesando…");
+t.hide();</code></pre>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Anatomía (vista estática)</div>
+          <div class="docs-preview docs-soft">
+            <div class="toast show toast-success" role="status" style="--mi-toast-duration: 6000ms">
+              <div class="toast-body">
+                <span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
+                <div class="toast-content">
+                  <p class="toast-title">Cambios guardados</p>
+                  <p class="toast-message">El registro se actualizó correctamente.</p>
+                </div>
+                <button type="button" class="btn-close" aria-label="Cerrar"></button>
+              </div>
+              <div class="toast-progress"></div>
+            </div>
+          </div>
+        </div>
+        <div class="docs-classes">
+          <code>.toast-stack-top-end</code><code>.toast-{color}</code><code>.toast-icon</code><code>.toast-title</code><code>.toast-message</code><code>.toast-progress</code><code>--mi-toast-duration</code><code>mi:toast:shown</code><code>mi:toast:hidden</code>
+        </div>
+      </section>
+
+      <!-- ============ JS ============ -->
+      <section class="docs-section" id="javascript">
+        <h2>API JavaScript</h2>
+        <p class="docs-lead">Un solo archivo <code>dist/js/mi-ui.min.js</code>. Expone <code>window.MiUI</code> y <code>window.bootstrap</code>. Los comportamientos se activan con atributos <code>data-*</code>, sin escribir JS.</p>
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table card-table">
+              <thead><tr><th>Atributo / función</th><th>Qué hace</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-mi-toggle="sidebar"</code></td><td>Colapsa la sidebar en desktop (se recuerda) o la abre como panel en móvil. <kbd>Esc</kbd> la cierra.</td></tr>
+                <tr><td><code>data-mi-toggle="theme"</code></td><td>Alterna claro/oscuro. Con <code>data-mi-theme="auto|light|dark"</code> fija un modo.</td></tr>
+                <tr><td><code>MiUI.setTheme("dark")</code></td><td>Cambia el tema por código y lo guarda.</td></tr>
+                <tr><td><code>MiUI.toggleTheme()</code></td><td>Alterna el tema por código.</td></tr>
+                <tr><td><code>MiUI.toast({...})</code> / <code>data-mi-toast</code></td><td>Notificación arriba a la derecha con animación, barra de carga y cierre automático opcional.</td></tr>
+                <tr><td><code>data-bs-toggle="tooltip|popover"</code></td><td>Se inicializan automáticamente al cargar.</td></tr>
+                <tr><td><code>new bootstrap.Modal(el)</code></td><td>Cualquier API de Bootstrap 5.3 está disponible.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">mi-ui v0.1.0 · Catálogo de componentes</footer>
+  </div>
+</div>
+
+<!-- Modales y paneles usados en la sección Overlays -->
+<div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="demoModalLabel">Nuevo registro</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="m-name">Nombre</label>
+        <input class="form-control" id="m-name" placeholder="Escribí un nombre">
+      </div>
+      <div class="modal-footer"><button class="btn btn-white" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center pt-4">
+        <div class="empty-icon mx-auto mb-3 d-grid rounded-circle bg-danger-soft text-danger" style="width:3rem;height:3rem;place-items:center"><svg class="icon"><use href="#i-alert"/></svg></div>
+        <h5 id="confirmModalLabel">¿Eliminar registro?</h5>
+        <p class="text-secondary mb-0">Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button class="btn btn-white flex-fill" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger flex-fill" data-bs-dismiss="modal">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="demoOffcanvas" aria-labelledby="demoOffcanvasLabel">
+  <div class="offcanvas-header border-bottom"><h5 class="offcanvas-title" id="demoOffcanvasLabel">Filtros</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button></div>
+  <div class="offcanvas-body">
+    <label class="form-label" for="o-status">Estado</label>
+    <select class="form-select mb-3" id="o-status"><option>Todos</option><option>Activos</option></select>
+    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="o-s"><label class="form-check-label" for="o-s">Solo míos</label></div>
+  </div>
+</div>
+
+<script src="../dist/js/mi-ui.min.js"></script>
+<script src="../dist/js/mi-ui.datatables.min.js"></script>
+<!-- Script de la documentación: agrega "Ver código" a cada ejemplo leyendo su HTML real -->
+<script>
+  (function () {
+    function escapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function dedent(s) {
+      var lines = s.replace(/^\n+|\s+$/g, "").split("\n");
+      var min = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^ */)[0].length; }));
+      return lines.map(function (l) { return l.slice(min); }).join("\n");
+    }
+    document.querySelectorAll(".docs-example").forEach(function (ex) {
+      var preview = ex.querySelector(".docs-preview");
+      var title = ex.querySelector(".docs-example-title");
+      if (!preview || !title) return;
+      var pre = document.createElement("pre");
+      pre.className = "docs-code d-none";
+      pre.innerHTML = "<code>" + escapeHtml(dedent(preview.innerHTML)) + "</code>";
+      ex.appendChild(pre);
+      var btn = document.createElement("button");
+      btn.className = "btn btn-ghost btn-sm";
+      btn.type = "button";
+      btn.textContent = "Ver código";
+      btn.addEventListener("click", function () {
+        var hidden = pre.classList.toggle("d-none");
+        btn.textContent = hidden ? "Ver código" : "Ocultar código";
+      });
+      title.appendChild(btn);
+    });
+
+    var showAll = false;
+    document.getElementById("docs-toggle-all").addEventListener("click", function () {
+      showAll = !showAll;
+      document.querySelectorAll(".docs-code:not(.docs-code-static)").forEach(function (p) { p.classList.toggle("d-none", !showAll); });
+      this.textContent = showAll ? "Ocultar todo el código" : "Mostrar todo el código";
+    });
+
+    // DataTables: example fed from JS data
+    var names = ["Grupo Norte", "Comercial Sur", "Distribuidora Ávila", "Tienda Centro", "Logística Delta", "Servicios Omega"];
+    var states = [{ label: "Pagado", color: "success" }, { label: "Pendiente", color: "warning" }, { label: "Cancelado", color: "danger" }, { label: "Borrador", color: "secondary" }];
+    var rows = [];
+    for (var i = 1; i <= 57; i++) {
+      rows.push({ id: "F-" + String(1000 + i), name: names[i % names.length], status: states[(i * 7) % states.length], amount: Math.round(((i * 7919) % 50000) + 500) / 1 });
+    }
+    MiUI.dataTable("#dt-js", {
+      data: rows,
+      columns: [
+        { title: "Folio", data: "id", type: "string", className: "fw-medium text-body-emphasis" },
+        { title: "Cliente", data: "name" },
+        { title: "Estado", data: "status", render: function (v, type) { return type === "display" ? '<span class="badge badge-soft-' + v.color + '">' + v.label + "</span>" : v.label; } },
+        { title: "Monto", data: "amount", className: "text-end font-monospace", render: DataTable.render.number(",", ".", 2, "$") }
+      ],
+      order: [[0, "desc"]]
+    });
+  })();
+</script>
+</body>
+</html>
