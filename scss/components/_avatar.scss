@@ -9,7 +9,7 @@
   height: var(--#{$prefix}avatar-size);
   border-radius: 50%;
   background: var(--#{$prefix}secondary-bg);
-  color: var(--#{$prefix}secondary-color);
+  color: var(--#{$prefix}body-color); // secondary-color on secondary-bg is only 4.3:1
   font-size: calc(var(--#{$prefix}avatar-size) * .38);
   font-weight: 500;
   flex-shrink: 0;

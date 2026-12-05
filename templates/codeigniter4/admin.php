@@ -58,7 +58,7 @@ $toJs = static fn ($v) => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX
       </li>
     </ul>
 
-    <div class="sidebar-footer small opacity-75">v1.0.0</div>
+    <div class="sidebar-footer small">v1.0.0</div>
   </aside>
 
   <div class="page-wrapper">

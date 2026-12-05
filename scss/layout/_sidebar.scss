@@ -33,13 +33,14 @@
     --#{$prefix}sidebar-border-color: var(--#{$prefix}border-color);
   }
 
-  // Brand variant: <aside class="sidebar sidebar-primary">  (bg-primary, Tailwind UI "brand sidebar")
+  // Brand variant: <aside class="sidebar sidebar-primary">  (Tailwind UI "brand sidebar")
+  // Primary shaded 20% so translucent white text keeps WCAG AA (links 5.7:1, headings 5.2:1)
   &.sidebar-primary {
-    --#{$prefix}sidebar-bg: var(--#{$prefix}primary);
-    --#{$prefix}sidebar-color: #{rgba($white, .8)};
+    --#{$prefix}sidebar-bg: #{shade-color($primary, 20%)};
+    --#{$prefix}sidebar-color: #{rgba($white, .85)};
     --#{$prefix}sidebar-active-color: #{$white};
     --#{$prefix}sidebar-active-bg: #{rgba($black, .15)};
-    --#{$prefix}sidebar-heading-color: #{rgba($white, .6)};
+    --#{$prefix}sidebar-heading-color: #{rgba($white, .8)};
     --#{$prefix}sidebar-border-color: transparent;
     .brand-logo { background: $white; color: var(--#{$prefix}primary); }
   }

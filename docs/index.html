@@ -68,7 +68,7 @@
       <li><a class="sidebar-link" href="#overlays"><i class="ti ti-message" aria-hidden="true"></i><span>Modales y overlays</span></a></li>
       <li><a class="sidebar-link" href="#javascript"><i class="ti ti-settings" aria-hidden="true"></i><span>API JavaScript</span></a></li>
     </ul>
-    <div class="sidebar-footer small opacity-75">mi-ui v0.1.0 · Bootstrap 5.3</div>
+    <div class="sidebar-footer small">mi-ui v0.1.0 · Bootstrap 5.3</div>
   </aside>
 
   <div class="page-wrapper">
@@ -584,8 +584,8 @@
                 <input class="form-control form-control-lg" placeholder=".form-control-lg">
               </div>
               <div class="col-md-6">
-                <input class="form-control mb-2" placeholder="Deshabilitado" disabled>
-                <input class="form-control" value="Solo lectura" readonly>
+                <input class="form-control mb-2" placeholder="Deshabilitado" aria-label="Campo deshabilitado" disabled>
+                <input class="form-control" value="Solo lectura" aria-label="Campo de solo lectura" readonly>
               </div>
             </div>
           </div>
@@ -912,7 +912,7 @@
           <div class="docs-preview">
             <table class="table table-hover align-middle w-100" id="dt-js"></table>
           </div>
-          <pre class="docs-code docs-code-static"><code>MiUI.dataTable("#dt-js", {
+          <pre class="docs-code docs-code-static" tabindex="0"><code>MiUI.dataTable("#dt-js", {
   data: rows,                       // o ajax: "/api/registros"
   columns: [
     { title: "Folio", data: "id" },
@@ -1142,7 +1142,7 @@
             <button class="btn btn-white" data-mi-toast='{"title":"Otra posición","message":"position: top-start","variant":"success","position":"top-start"}'>Arriba a la izquierda</button>
             <button class="btn btn-white" data-mi-toast='{"title":"Otra posición","message":"position: bottom-end","variant":"info","position":"bottom-end"}'>Abajo a la derecha</button>
           </div>
-          <pre class="docs-code docs-code-static"><code>// Aparece arriba a la derecha, con barra de carga y cierre automático (5 s)
+          <pre class="docs-code docs-code-static" tabindex="0"><code>// Aparece arriba a la derecha, con barra de carga y cierre automático (5 s)
 MiUI.toast({ title: "Cambios guardados", message: "El registro se actualizó.", variant: "success" });
 
 // Atajos por variante
@@ -1270,6 +1270,7 @@ t.hide();</code></pre>
       if (!preview || !title) return;
       var pre = document.createElement("pre");
       pre.className = "docs-code d-none";
+      pre.tabIndex = 0; // scrollable: reachable by keyboard
       pre.innerHTML = "<code>" + escapeHtml(dedent(preview.innerHTML)) + "</code>";
       ex.appendChild(pre);
       var btn = document.createElement("button");

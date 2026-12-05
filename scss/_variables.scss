@@ -156,6 +156,7 @@ $form-label-font-weight: 500 !default;
 $form-label-color: var(--#{$prefix}emphasis-color) !default;
 $form-label-margin-bottom: .375rem !default;
 $form-text-color: var(--#{$prefix}secondary-color) !default;
+$form-floating-label-opacity: .85 !default; // Bootstrap .65 → 3.2:1 on white; .85 → 5:1
 $form-check-input-border: 1px solid var(--#{$prefix}input-border-color) !default;
 $form-check-input-border-radius: .25rem !default;
 $form-check-input-focus-box-shadow: 0 0 0 2px var(--#{$prefix}body-bg), 0 0 0 4px $primary !default;
