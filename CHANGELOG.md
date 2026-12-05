@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.1
+
+### Added
+- Playwright test suite: sidebar rail/drawer behavior, catalog smoke test and WCAG 2 A/AA checks (axe) in light and dark.
+- GitHub Actions: build, `dist/` freshness check and tests on every push/PR; catalog deployed to GitHub Pages.
+- `LICENSE` (MIT).
+
+### Fixed (WCAG AA contrast)
+- `.bg-*-soft` + `.text-*` pairs use the deeper soft text color (raw hues were 4.1–4.5:1 on their tint).
+- Dark mode: `.text-*`, soft pairs, `.btn-outline-*`, active tabs/underline nav and the light sidebar active link use a 45% tint; `.text-secondary` uses the secondary text color.
+- `.sidebar-primary` background is the primary color shaded 20%, with 85% white links and 80% white headings.
+- Avatar initials use the body color; floating labels use 85% opacity.
+- Links inside running text (`p`, `li`, `td`…) are underlined so they do not rely on color alone.
+
 ## 0.4.0
 
 ### Added

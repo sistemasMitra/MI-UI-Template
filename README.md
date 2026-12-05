@@ -1,5 +1,9 @@
 # mi-ui
 
+[![CI](https://github.com/sistemasMitra/MI-UI-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/sistemasMitra/MI-UI-Template/actions/workflows/ci.yml)
+
+**Demo:** [catálogo de componentes](https://sistemasmitra.github.io/MI-UI-Template/)
+
 UI kit para paneles de administración: **Bootstrap 5.3 con el lenguaje visual de Tailwind** (paleta, sombras, radios, anillos de foco). SCSS con CSS vars `--mi-*`, más de 5900 íconos de [Tabler Icons](https://tabler.io/icons), modo oscuro, sidebar colapsable, toasts y complemento de DataTables.
 
 Funciona con **cualquier backend** (Laravel, CodeIgniter, PHP plano, Node…). Ver la [guía de integración](docs/integration.md).
@@ -50,6 +54,15 @@ npm run dev        # build + servidor local → catálogo de componentes en docs
 ```
 
 El catálogo (`docs/index.html`) muestra cada componente en vivo con su código.
+
+## Tests
+
+```bash
+npm run test:install   # una vez: descarga Chromium para Playwright
+npm test               # comportamiento (sidebar, rail, drawer) + WCAG 2 A/AA con axe, en claro y oscuro
+```
+
+CI (GitHub Actions) compila, verifica que `dist/` esté al día y corre los tests en cada push y PR. El catálogo se publica en GitHub Pages al hacer push a `main`.
 
 ## Archivos compilados
 
@@ -118,4 +131,5 @@ npm publish --access public
 - [ ] Componentes: timeline, ribbons, kanban, file upload, accordion, spinners
 - [ ] Variantes de layout: horizontal, boxed, RTL
 - [ ] Skins para Select2, Flatpickr y SweetAlert2
-- [ ] Tests visuales y de accesibilidad (Playwright + axe)
+- [x] Tests de comportamiento y accesibilidad (Playwright + axe)
+- [ ] Tests de regresión visual (screenshots)
