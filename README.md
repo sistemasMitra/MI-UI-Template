@@ -25,7 +25,7 @@ import "@marco/mi-ui";            // expone window.MiUI y window.bootstrap
 
 ## Íconos
 
-[Tabler Icons](https://tabler.io/icons) (MIT) como webfont. Buscá el nombre en tabler.io/icons y usalo con el prefijo `ti-`:
+[Tabler Icons](https://tabler.io/icons) (MIT) como webfont, en su variante fina **300** (trazo ≈ 1.5px, igual que los SVG del kit). Buscá el nombre en tabler.io/icons y usalo con el prefijo `ti-`:
 
 ```html
 <i class="ti ti-home" aria-hidden="true"></i>
@@ -35,7 +35,7 @@ import "@marco/mi-ui";            // expone window.MiUI y window.bootstrap
 Dentro de `.sidebar-link`, `.btn`, `.stat-icon`, `.empty-icon` y `.toast-icon` toman el tamaño del componente; en el resto escalan con el texto (`.fs-*`). La fuente viene partida por rangos: el navegador descarga solo los bloques que usás. Sin copiar archivos, por CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons-300.min.css">
 ```
 
 Los SVG en línea con `.icon` siguen funcionando. En toasts: `MiUI.toast({ icon: '<i class="ti ti-check"></i>' })`.
