@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0
+
+### Added
+- Forms add-on (`mi-ui.forms.css` / `mi-ui.forms.js`, exports `@marco/mi-ui/forms` and `@marco/mi-ui/css/forms`):
+  - Tom Select styled as mi-ui inputs/dropdowns, soft chips for multiple values; `data-mi-select` / `MiUI.select()`, Spanish copy.
+  - Flatpickr styled as a mi-ui floating card; `data-mi-datepicker` / `MiUI.datepicker()`, Spanish locale, submits `Y-m-d` while showing `d/m/Y` (and time variants).
+- Spinners (Bootstrap `spinners` now included) with a thin ring and faint track; sized for buttons.
+- Skeleton styling for `.placeholder` (slate blocks, Tailwind pulse) and `.placeholder-circle`.
+- Tests for the forms add-on, including WCAG A/AA with the dropdown and calendar open.
+
+### Fixed
+- The original `<select>` behind Tom Select is hidden from assistive tech (its label moves to the new control).
+
 ## 0.4.1
 
 ### Added

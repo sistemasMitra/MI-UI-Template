@@ -4,7 +4,7 @@
 
 **Demo:** [catálogo de componentes](https://sistemasmitra.github.io/MI-UI-Template/)
 
-UI kit para paneles de administración: **Bootstrap 5.3 con el lenguaje visual de Tailwind** (paleta, sombras, radios, anillos de foco). SCSS con CSS vars `--mi-*`, más de 5900 íconos de [Tabler Icons](https://tabler.io/icons), modo oscuro, sidebar colapsable, toasts y complemento de DataTables.
+UI kit para paneles de administración: **Bootstrap 5.3 con el lenguaje visual de Tailwind** (paleta, sombras, radios, anillos de foco). SCSS con CSS vars `--mi-*`, más de 5900 íconos de [Tabler Icons](https://tabler.io/icons), modo oscuro, sidebar colapsable, toasts, skeleton y spinners, y complementos para tablas de datos (DataTables) y formularios (Tom Select + Flatpickr).
 
 Funciona con **cualquier backend** (Laravel, CodeIgniter, PHP plano, Node…). Ver la [guía de integración](docs/integration.md).
 
@@ -73,6 +73,7 @@ CI (GitHub Actions) compila, verifica que `dist/` esté al día y corre los test
 | `dist/icons/tabler-icons.min.css` + `dist/icons/fonts/` | Tabler Icons (webfont) |
 | `dist/js/mi-ui.esm.js` | Módulo ES para Vite/webpack (Bootstrap como dependencia) |
 | `dist/css/mi-ui.datatables.min.css` + `dist/js/mi-ui.datatables.min.js` | Complemento opcional DataTables 3 (sin jQuery) |
+| `dist/css/mi-ui.forms.min.css` + `dist/js/mi-ui.forms.min.js` | Complemento opcional: Tom Select (select con búsqueda/múltiple) + Flatpickr (fecha y hora), en español |
 
 ## Estructura
 
@@ -83,13 +84,15 @@ scss/
   _base.scss          # variables de runtime, .icon, .subheader, colores suaves
   _utilities.scss     # .fw-medium, .shadow-md/xl, .ring-1, .ls-*
   layout/             # page, sidebar, topbar
-  components/         # buttons, card, avatar, stat, status, steps, empty, toast, datatables
+  components/         # buttons, card, avatar, stat, status, steps, empty, loading, toast, datatables, tom-select, flatpickr
   themes/_dark.scss   # [data-bs-theme="dark"]
   mi-ui.scss          # entrada principal
   mi-ui.datatables.scss
+  mi-ui.forms.scss
 js/
   index.js            # entrada: Bootstrap + plugins → window.MiUI
   datatables.js       # complemento DataTables
+  forms.js            # complemento Tom Select + Flatpickr
   plugins/            # sidebar, theme, toast
 scripts/copy-icons.mjs  # copia Tabler Icons a dist/icons
 templates/            # layouts para copiar
@@ -105,6 +108,8 @@ docs/                 # catálogo + guía de integración
 | `data-mi-toggle="theme"` | Alterna claro/oscuro. `MiUI.setTheme("dark" \| "light" \| "auto")` |
 | `MiUI.toast({ title, message, variant })` / `data-mi-toast='{...}'` | Notificación con barra de carga y cierre automático |
 | `data-mi-datatable` / `MiUI.dataTable(el, opts)` | Tabla de datos (requiere el complemento) |
+| `data-mi-select` / `MiUI.select(el, opts)` | Select con búsqueda, múltiple o con creación (complemento forms) |
+| `data-mi-datepicker` / `MiUI.datepicker(el, opts)` | Fecha, rango u hora; envía `Y-m-d`, muestra `d/m/Y` (complemento forms) |
 
 ## Personalizar por proyecto (sin tocar la librería)
 
@@ -130,6 +135,8 @@ npm publish --access public
 - [x] Flyout de submenús con la sidebar colapsada
 - [ ] Componentes: timeline, ribbons, kanban, file upload, accordion, spinners
 - [ ] Variantes de layout: horizontal, boxed, RTL
-- [ ] Skins para Select2, Flatpickr y SweetAlert2
+- [x] Skins para Tom Select y Flatpickr (complemento `forms`)
+- [x] Skeleton y spinners
+- [ ] Tema para gráficos
 - [x] Tests de comportamiento y accesibilidad (Playwright + axe)
 - [ ] Tests de regresión visual (screenshots)

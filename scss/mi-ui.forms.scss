@@ -1,0 +1,21 @@
+/*!
+ * mi-ui forms add-on — Tom Select (searchable/multiple select) + Flatpickr (date/time), styled for mi-ui.
+ * Load after mi-ui.css.
+ */
+
+// Tokens only (no Bootstrap CSS output here)
+@import "bootstrap/scss/functions";
+@import "variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "maps";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+// Vendor CSS (inlined)
+@import "tom-select/dist/css/tom-select.bootstrap5";
+@import "flatpickr/dist/flatpickr";
+
+// mi-ui skin
+@import "components/tom-select";
+@import "components/flatpickr";

@@ -19,7 +19,7 @@ Plantillas listas para copiar en [`templates/`](../templates):
 
 ## Piezas comunes a cualquier proyecto
 
-1. **CSS** en el `<head>`: `mi-ui.min.css` (+ `mi-ui.datatables.min.css` si usás tablas de datos, siempre después).
+1. **CSS** en el `<head>`: `mi-ui.min.css`, `icons/tabler-icons.min.css` y, si los usás, los complementos después: `mi-ui.datatables.min.css` (tablas de datos) y `mi-ui.forms.min.css` (selects con búsqueda y fechas).
 2. **Script anti-parpadeo del tema** en el `<head>`, antes de cualquier otro script, para que el modo oscuro no "parpadee" al cargar:
    ```html
    <script>
@@ -30,10 +30,10 @@ Plantillas listas para copiar en [`templates/`](../templates):
      })();
    </script>
    ```
-3. **JS** al final del `<body>`: `mi-ui.min.js` (+ `mi-ui.datatables.min.js` después, si lo usás). Incluye Bootstrap 5.3: **no cargues Bootstrap por separado**, o los dropdowns y modales responderán dos veces a cada clic.
+3. **JS** al final del `<body>`: `mi-ui.min.js` y después los complementos que uses (`mi-ui.datatables.min.js`, `mi-ui.forms.min.js`). Incluye Bootstrap 5.3: **no cargues Bootstrap por separado**, o los dropdowns y modales responderán dos veces a cada clic.
 4. **Link activo del menú**: se marca solo, comparando el `href` de cada `.sidebar-link` con la URL actual. No hace falta lógica en la vista.
 
-Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setTheme()`, `MiUI.dataTable()`…) y `window.bootstrap`.
+Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setTheme()`, `MiUI.dataTable()`, `MiUI.select()`, `MiUI.datepicker()`…) y `window.bootstrap`.
 
 ---
 
@@ -99,6 +99,10 @@ Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setT
    // Opcional: tablas de datos
    // import "@marco/mi-ui/css/datatables";
    // import "@marco/mi-ui/datatables";
+
+   // Opcional: selects con búsqueda (Tom Select) y fechas (Flatpickr)
+   // import "@marco/mi-ui/css/forms";
+   // import "@marco/mi-ui/forms";
    ```
 3. Copiá `templates/laravel/admin.blade.php` a `resources/views/layouts/admin.blade.php` (ya trae `@vite(['resources/js/app.js'])`).
 4. En tus vistas:

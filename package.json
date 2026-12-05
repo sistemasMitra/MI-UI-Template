@@ -1,6 +1,6 @@
 {
   "name": "@marco/mi-ui",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "UI kit para paneles de administración: Bootstrap 5 con el lenguaje visual de Tailwind",
   "main": "dist/js/mi-ui.min.js",
   "module": "dist/js/mi-ui.esm.js",
@@ -17,8 +17,13 @@
       "import": "./dist/js/mi-ui.datatables.esm.js",
       "default": "./dist/js/mi-ui.datatables.min.js"
     },
+    "./forms": {
+      "import": "./dist/js/mi-ui.forms.esm.js",
+      "default": "./dist/js/mi-ui.forms.min.js"
+    },
     "./css": "./dist/css/mi-ui.min.css",
     "./css/datatables": "./dist/css/mi-ui.datatables.min.css",
+    "./css/forms": "./dist/css/mi-ui.forms.min.css",
     "./css/icons": "./dist/icons/tabler-icons.min.css",
     "./scss": "./scss/mi-ui.scss",
     "./scss/*": "./scss/*",
@@ -38,14 +43,15 @@
     "docs/integration.md"
   ],
   "scripts": {
-    "css:compile": "sass scss/mi-ui.scss:dist/css/mi-ui.css scss/mi-ui.datatables.scss:dist/css/mi-ui.datatables.css --load-path=node_modules --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions",
-    "css:prefix": "postcss dist/css/mi-ui.css dist/css/mi-ui.datatables.css --use autoprefixer -r --no-map",
-    "css:min": "postcss dist/css/mi-ui.css --use cssnano --no-map -o dist/css/mi-ui.min.css && postcss dist/css/mi-ui.datatables.css --use cssnano --no-map -o dist/css/mi-ui.datatables.min.css",
+    "css:compile": "sass scss/mi-ui.scss:dist/css/mi-ui.css scss/mi-ui.datatables.scss:dist/css/mi-ui.datatables.css scss/mi-ui.forms.scss:dist/css/mi-ui.forms.css --load-path=node_modules --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions",
+    "css:prefix": "postcss dist/css/mi-ui.css dist/css/mi-ui.datatables.css dist/css/mi-ui.forms.css --use autoprefixer -r --no-map",
+    "css:min": "postcss dist/css/mi-ui.css --use cssnano --no-map -o dist/css/mi-ui.min.css && postcss dist/css/mi-ui.datatables.css --use cssnano --no-map -o dist/css/mi-ui.datatables.min.css && postcss dist/css/mi-ui.forms.css --use cssnano --no-map -o dist/css/mi-ui.forms.min.css",
     "css": "npm run css:compile && npm run css:prefix && npm run css:min",
     "js:core": "esbuild js/index.js --bundle --minify --format=iife --outfile=dist/js/mi-ui.min.js",
     "js:datatables": "esbuild js/datatables.js --bundle --minify --format=iife --outfile=dist/js/mi-ui.datatables.min.js",
-    "js:esm": "esbuild js/index.js --bundle --format=esm --packages=external --outfile=dist/js/mi-ui.esm.js && esbuild js/datatables.js --bundle --format=esm --packages=external --outfile=dist/js/mi-ui.datatables.esm.js",
-    "js": "npm run js:core && npm run js:datatables && npm run js:esm",
+    "js:forms": "esbuild js/forms.js --bundle --minify --format=iife --outfile=dist/js/mi-ui.forms.min.js",
+    "js:esm": "esbuild js/index.js --bundle --format=esm --packages=external --outfile=dist/js/mi-ui.esm.js && esbuild js/datatables.js --bundle --format=esm --packages=external --outfile=dist/js/mi-ui.datatables.esm.js && esbuild js/forms.js --bundle --format=esm --packages=external --outfile=dist/js/mi-ui.forms.esm.js",
+    "js": "npm run js:core && npm run js:datatables && npm run js:forms && npm run js:esm",
     "icons": "node scripts/copy-icons.mjs",
     "build": "npm run css && npm run js && npm run icons",
     "watch": "npm run css:compile -- --watch",
@@ -58,7 +64,9 @@
     "@tabler/icons-webfont": "^3.55.0",
     "bootstrap": "^5.3.3",
     "datatables.net-bs5": "^3.1.6",
-    "datatables.net-responsive-bs5": "^4.1.1"
+    "datatables.net-responsive-bs5": "^4.1.1",
+    "flatpickr": "^4.6.13",
+    "tom-select": "^2.7.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

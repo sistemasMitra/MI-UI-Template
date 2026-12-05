@@ -10,6 +10,7 @@
   <!-- Tabler Icons webfont: <i class="ti ti-home"></i> → https://tabler.io/icons -->
   <link rel="stylesheet" href="../dist/icons/tabler-icons.min.css">
   <link rel="stylesheet" href="../dist/css/mi-ui.datatables.min.css">
+  <link rel="stylesheet" href="../dist/css/mi-ui.forms.min.css">
   <script>
     (function () {
       var m = "auto"; try { m = localStorage.getItem("mi-ui:theme") || "auto"; } catch (e) {}
@@ -54,6 +55,7 @@
       <li><a class="sidebar-link" href="#avatares"><i class="ti ti-users" aria-hidden="true"></i><span>Avatares</span></a></li>
       <li><a class="sidebar-link" href="#alertas"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>Alertas</span></a></li>
       <li><a class="sidebar-link" href="#formularios"><i class="ti ti-forms" aria-hidden="true"></i><span>Formularios</span></a></li>
+      <li><a class="sidebar-link" href="#selectores"><i class="ti ti-calendar" aria-hidden="true"></i><span>Selects y fechas</span><span class="badge badge-soft-success">add-on</span></a></li>
       <li class="sidebar-heading">Widgets</li>
       <li><a class="sidebar-link" href="#cards"><i class="ti ti-stack-2" aria-hidden="true"></i><span>Cards</span></a></li>
       <li><a class="sidebar-link" href="#kpi"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>KPI</span><span class="badge badge-soft-primary">widget</span></a></li>
@@ -62,7 +64,7 @@
       <li><a class="sidebar-link" href="#listas"><i class="ti ti-menu-2" aria-hidden="true"></i><span>Listas y progreso</span></a></li>
       <li><a class="sidebar-link" href="#pasos"><i class="ti ti-check" aria-hidden="true"></i><span>Pasos (wizard)</span></a></li>
       <li><a class="sidebar-link" href="#vacio"><i class="ti ti-inbox" aria-hidden="true"></i><span>Estado vacío</span></a></li>
-      <li><a class="sidebar-link" href="#carga"><i class="ti ti-loader-2" aria-hidden="true"></i><span>Carga (placeholders)</span></a></li>
+      <li><a class="sidebar-link" href="#carga"><i class="ti ti-loader-2" aria-hidden="true"></i><span>Carga (skeleton y spinners)</span></a></li>
       <li class="sidebar-heading">Interacción</li>
       <li><a class="sidebar-link" href="#navegacion"><i class="ti ti-compass" aria-hidden="true"></i><span>Navegación</span></a></li>
       <li><a class="sidebar-link" href="#overlays"><i class="ti ti-message" aria-hidden="true"></i><span>Modales y overlays</span></a></li>
@@ -627,6 +629,72 @@
         </div>
       </section>
 
+      <!-- ============ SELECTS Y FECHAS (add-on) ============ -->
+      <section class="docs-section" id="selectores">
+        <h2>Selects y fechas <code class="fs-6">Tom Select · Flatpickr</code></h2>
+        <p class="docs-lead">Complemento opcional: select con búsqueda, múltiple y con creación de opciones (Tom Select) y selector de fecha y hora (Flatpickr), con el estilo de mi-ui y textos en español. Agregá <code>mi-ui.forms.min.css</code> después de <code>mi-ui.min.css</code> y <code>mi-ui.forms.min.js</code> después de <code>mi-ui.min.js</code>.</p>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Select con búsqueda <code>data-mi-select</code></div>
+          <div class="docs-preview">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="s-country">País</label>
+                <select class="form-select" id="s-country" data-mi-select>
+                  <option value="">Elegí un país…</option>
+                  <option value="ar">Argentina</option>
+                  <option value="cl">Chile</option>
+                  <option value="co">Colombia</option>
+                  <option value="es">España</option>
+                  <option value="mx" selected>México</option>
+                  <option value="pe">Perú</option>
+                  <option value="uy">Uruguay</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="s-tags">Etiquetas (múltiple, se pueden crear)</label>
+                <select class="form-select" id="s-tags" multiple data-mi-select='{"create": true}'>
+                  <option value="urgente" selected>Urgente</option>
+                  <option value="cliente" selected>Cliente</option>
+                  <option value="interno">Interno</option>
+                  <option value="factura">Factura</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Fechas y horas <code>data-mi-datepicker</code></div>
+          <div class="docs-preview">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label" for="d-date">Fecha</label>
+                <input class="form-control" id="d-date" data-mi-datepicker placeholder="dd/mm/aaaa">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="d-range">Rango</label>
+                <input class="form-control" id="d-range" data-mi-datepicker='{"mode": "range"}' placeholder="Desde – hasta">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="d-time">Fecha y hora</label>
+                <input class="form-control" id="d-time" data-mi-datepicker='{"enableTime": true, "time_24hr": true}' placeholder="dd/mm/aaaa hh:mm">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example-title">Desde JavaScript</div>
+          <pre class="docs-code docs-code-static" tabindex="0"><code>MiUI.select("#cliente", {
+  valueField: "id", labelField: "nombre", searchField: "nombre",
+  load: (q, cb) =&gt; fetch("/api/clientes?q=" + encodeURIComponent(q)).then(r =&gt; r.json()).then(cb),
+});
+
+MiUI.datepicker("#vence", { minDate: "today" });   // valor enviado: Y-m-d · visible: d/m/Y</code></pre>
+        </div>
+      </section>
+
       <!-- ============ CARDS ============ -->
       <section class="docs-section" id="cards">
         <h2>Cards</h2>
@@ -1030,19 +1098,37 @@
 
       <!-- ============ CARGA ============ -->
       <section class="docs-section" id="carga">
-        <h2>Carga (placeholders)</h2>
-        <p class="docs-lead">Esqueletos mientras llega la información. Usá <code>.placeholder-glow</code> o <code>.placeholder-wave</code>.</p>
-        <div class="docs-example">
-          <div class="docs-example-title">Card cargando</div>
-          <div class="docs-preview docs-soft">
-            <div class="card" aria-hidden="true" style="max-width:22rem">
-              <div class="card-body placeholder-glow">
-                <span class="placeholder col-6 mb-2"></span>
-                <span class="placeholder placeholder-lg col-8 mb-3"></span>
-                <span class="placeholder col-4"></span>
-                <span class="placeholder col-7"></span>
-                <span class="placeholder col-10"></span>
-                <a class="btn btn-primary disabled placeholder col-4 mt-2" tabindex="-1"></a>
+        <h2>Carga: skeleton y spinners</h2>
+        <p class="docs-lead">Esqueletos mientras llega la información (<code>.placeholder</code> dentro de <code>.placeholder-glow</code> o <code>.placeholder-wave</code>) y spinners para acciones en curso. Marcá el contenedor que carga con <code>aria-busy="true"</code>.</p>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Skeleton <code>.placeholder</code> <code>.placeholder-circle</code></div>
+              <div class="docs-preview docs-soft">
+                <div class="card" aria-busy="true">
+                  <div class="card-body placeholder-glow" aria-hidden="true">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <span class="placeholder placeholder-circle avatar"></span>
+                      <div class="flex-fill"><span class="placeholder col-6 d-block mb-2"></span><span class="placeholder col-4 d-block"></span></div>
+                    </div>
+                    <span class="placeholder col-12 d-block mb-2"></span>
+                    <span class="placeholder col-10 d-block mb-2"></span>
+                    <span class="placeholder col-7 d-block mb-3"></span>
+                    <a class="btn btn-primary disabled placeholder col-4" tabindex="-1"></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="docs-example">
+              <div class="docs-example-title">Spinners <code>.spinner-border</code> <code>.spinner-grow</code></div>
+              <div class="docs-preview docs-flex">
+                <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando…</span></div>
+                <div class="spinner-border spinner-border-sm text-secondary" role="status"><span class="visually-hidden">Cargando…</span></div>
+                <div class="spinner-grow text-primary" role="status"><span class="visually-hidden">Cargando…</span></div>
+                <button class="btn btn-primary" type="button" disabled><span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span role="status">Guardando…</span></button>
+                <button class="btn btn-white" type="button" disabled><span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span role="status">Cargando…</span></button>
               </div>
             </div>
           </div>
@@ -1255,6 +1341,7 @@ t.hide();</code></pre>
 
 <script src="../dist/js/mi-ui.min.js"></script>
 <script src="../dist/js/mi-ui.datatables.min.js"></script>
+<script src="../dist/js/mi-ui.forms.min.js"></script>
 <!-- Script de la documentación: agrega "Ver código" a cada ejemplo leyendo su HTML real -->
 <script>
   (function () {
