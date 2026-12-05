@@ -1,0 +1,51 @@
+// ===== Loading states: skeleton placeholders + spinners (Tailwind "animate-pulse" / "animate-spin") =====
+
+// Skeleton: Bootstrap .placeholder painted as slate blocks instead of 50% currentColor
+// <div class="placeholder-glow" aria-hidden="true">
+//   <span class="placeholder col-6"></span> <span class="placeholder placeholder-circle"></span>
+// </div>
+.placeholder {
+  --#{$prefix}skeleton-bg: #{$gray-300}; // slate-200
+  background-color: var(--#{$prefix}skeleton-bg);
+  opacity: 1;
+  border-radius: $border-radius-sm;
+  min-height: .75em;
+}
+.btn.placeholder {
+  --#{$prefix}btn-bg: var(--#{$prefix}skeleton-bg);
+  --#{$prefix}btn-disabled-bg: var(--#{$prefix}skeleton-bg);
+  --#{$prefix}btn-border-color: transparent;
+  --#{$prefix}btn-disabled-border-color: transparent;
+  --#{$prefix}btn-disabled-opacity: 1;
+  box-shadow: none;
+}
+
+// Tailwind animate-pulse (opacity 1 → .5)
+.placeholder-glow .placeholder { animation: mi-pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+@keyframes mi-pulse { 50% { opacity: .5; } }
+
+// Round skeleton for avatars/icons: <span class="placeholder placeholder-circle avatar"></span>
+.placeholder-circle {
+  border-radius: 50%;
+  width: var(--#{$prefix}avatar-size, 2.25rem);
+  height: var(--#{$prefix}avatar-size, 2.25rem);
+}
+
+@include color-mode(dark) {
+  .placeholder { --#{$prefix}skeleton-bg: #{rgba($white, .08)}; }
+}
+
+// Spinners: thinner ring with a faint track (Tailwind UI loading indicator)
+.spinner-border {
+  border-color: color-mix(in srgb, currentcolor 20%, transparent);
+  border-right-color: currentcolor;
+  border-top-color: currentcolor;
+}
+
+// Inside buttons: <button class="btn btn-primary" disabled><span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span role="status">Saving…</span></button>
+.btn .spinner-border,
+.btn .spinner-grow { --#{$prefix}spinner-width: 1rem; --#{$prefix}spinner-height: 1rem; flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-glow .placeholder { animation: none; }
+}
