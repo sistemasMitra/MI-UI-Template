@@ -1,6 +1,6 @@
 # mi-ui
 
-UI kit para paneles de administración: **Bootstrap 5.3 con el lenguaje visual de Tailwind** (paleta, sombras, radios, anillos de foco). SCSS con CSS vars `--mi-*`, modo oscuro, sidebar colapsable, toasts y complemento de DataTables.
+UI kit para paneles de administración: **Bootstrap 5.3 con el lenguaje visual de Tailwind** (paleta, sombras, radios, anillos de foco). SCSS con CSS vars `--mi-*`, más de 5900 íconos de [Tabler Icons](https://tabler.io/icons), modo oscuro, sidebar colapsable, toasts y complemento de DataTables.
 
 Funciona con **cualquier backend** (Laravel, CodeIgniter, PHP plano, Node…). Ver la [guía de integración](docs/integration.md).
 
@@ -8,6 +8,7 @@ Funciona con **cualquier backend** (Laravel, CodeIgniter, PHP plano, Node…). V
 
 ```html
 <link rel="stylesheet" href="assets/mi-ui/css/mi-ui.min.css">
+<link rel="stylesheet" href="assets/mi-ui/icons/tabler-icons.min.css">
 ...
 <script src="assets/mi-ui/js/mi-ui.min.js"></script>
 ```
@@ -18,14 +19,32 @@ Con npm + Vite:
 
 ```js
 import "@marco/mi-ui/css";
+import "@marco/mi-ui/css/icons";   // Tabler Icons (webfont)
 import "@marco/mi-ui";            // expone window.MiUI y window.bootstrap
 ```
+
+## Íconos
+
+[Tabler Icons](https://tabler.io/icons) (MIT) como webfont. Buscá el nombre en tabler.io/icons y usalo con el prefijo `ti-`:
+
+```html
+<i class="ti ti-home" aria-hidden="true"></i>
+<button class="btn btn-primary"><i class="ti ti-plus" aria-hidden="true"></i>Nuevo</button>
+```
+
+Dentro de `.sidebar-link`, `.btn`, `.stat-icon`, `.empty-icon` y `.toast-icon` toman el tamaño del componente; en el resto escalan con el texto (`.fs-*`). La fuente viene partida por rangos: el navegador descarga solo los bloques que usás. Sin copiar archivos, por CDN:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+```
+
+Los SVG en línea con `.icon` siguen funcionando. En toasts: `MiUI.toast({ icon: '<i class="ti ti-check"></i>' })`.
 
 ## Desarrollo
 
 ```bash
 npm install
-npm run build      # dist/css + dist/js (IIFE y ESM)
+npm run build      # dist/css + dist/js (IIFE y ESM) + dist/icons
 npm run watch      # recompila SCSS al guardar
 npm run dev        # build + servidor local → catálogo de componentes en docs/
 ```
@@ -38,6 +57,7 @@ El catálogo (`docs/index.html`) muestra cada componente en vivo con su código.
 |---|---|
 | `dist/css/mi-ui.min.css` | Estilos (incluye Bootstrap) |
 | `dist/js/mi-ui.min.js` | `<script>` clásico: Bootstrap JS + plugins |
+| `dist/icons/tabler-icons.min.css` + `dist/icons/fonts/` | Tabler Icons (webfont) |
 | `dist/js/mi-ui.esm.js` | Módulo ES para Vite/webpack (Bootstrap como dependencia) |
 | `dist/css/mi-ui.datatables.min.css` + `dist/js/mi-ui.datatables.min.js` | Complemento opcional DataTables 3 (sin jQuery) |
 
@@ -58,6 +78,7 @@ js/
   index.js            # entrada: Bootstrap + plugins → window.MiUI
   datatables.js       # complemento DataTables
   plugins/            # sidebar, theme, toast
+scripts/copy-icons.mjs  # copia Tabler Icons a dist/icons
 templates/            # layouts para copiar
 docs/                 # catálogo + guía de integración
 ```

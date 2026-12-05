@@ -14,13 +14,13 @@
   font-weight: 600;
 }
 
-.btn .icon { width: 1.25rem; height: 1.25rem; margin-inline-start: -.125rem; }
-.btn-sm .icon { width: 1rem; height: 1rem; }
+.btn :is(.icon, .ti) { @include icon-size(1.25rem); margin-inline-start: -.125rem; }
+.btn-sm :is(.icon, .ti) { @include icon-size(1rem); }
 
 // Square icon-only button: <button class="btn btn-ghost btn-icon">
 .btn-icon {
   padding-inline: $input-btn-padding-y;
-  .icon { margin: 0; }
+  .icon, .ti { margin: 0; }
   &.btn-sm { padding-inline: $input-btn-padding-y-sm; }
 }
 

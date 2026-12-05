@@ -93,6 +93,7 @@ Después de cargar, quedan disponibles `window.MiUI` (`MiUI.toast()`, `MiUI.setT
 2. `resources/js/app.js`:
    ```js
    import "@marco/mi-ui/css";      // estilos compilados
+   import "@marco/mi-ui/css/icons"; // Tabler Icons (webfont)
    import "@marco/mi-ui";          // Bootstrap + mi-ui → window.MiUI y window.bootstrap
 
    // Opcional: tablas de datos
@@ -203,5 +204,5 @@ export default defineConfig({
 | Los dropdowns se abren y se cierran solos | Bootstrap cargado dos veces | Quitá tu `bootstrap.bundle.js`: mi-ui ya lo incluye |
 | `MiUI is not defined` | Script inline ejecutado antes que `mi-ui.min.js` | Cargá mi-ui antes, o envolvé tu código en `DOMContentLoaded` |
 | Parpadeo claro → oscuro al cargar | Falta el script anti-parpadeo | Pegalo en el `<head>` |
-| Íconos no aparecen | Falta el sprite SVG | Copiá el `<svg style="display:none">` de la plantilla |
+| Íconos no aparecen (cuadros vacíos) | Falta `icons/tabler-icons.min.css` o su carpeta `fonts/` | Copiá `dist/icons/` completo y agregá el `<link>` de la plantilla |
 | El link activo del menú no se marca | `href` distinto de la URL real | Usá la URL completa de la ruta en el `href` |

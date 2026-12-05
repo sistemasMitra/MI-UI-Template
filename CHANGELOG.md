@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+- Tabler Icons webfont (5900+ MIT icons): `<i class="ti ti-home"></i>`. Shipped in `dist/icons/` (CSS + only the referenced font files) and exported as `@marco/mi-ui/css/icons`.
+- `icon-size()` mixin; `.ti` icons are sized like `.icon` inside sidebar links, buttons, stats, empty states and toasts.
+
+### Changed
+- Templates and catalog use Tabler webfont icons instead of the hand-made SVG sprite (inline SVG `.icon` remains supported).
+
 ## 0.2.0
 
 ### Added

@@ -106,7 +106,7 @@
   white-space: nowrap;
   transition: background-color .15s, color .15s;
 
-  .icon { width: 1.5rem; height: 1.5rem; color: var(--#{$prefix}sidebar-icon-color); transition: color .15s; }
+  .icon, .ti { @include icon-size(1.5rem); color: var(--#{$prefix}sidebar-icon-color); transition: color .15s; }
   .badge { margin-inline-start: auto; }
 
   &:hover,
@@ -114,7 +114,7 @@
     color: var(--#{$prefix}sidebar-active-color);
     background: var(--#{$prefix}sidebar-active-bg);
     text-decoration: none;
-    .icon { color: currentColor; }
+    .icon, .ti { color: currentColor; }
   }
 
   &:focus-visible { outline: 2px solid var(--#{$prefix}sidebar-active-color); outline-offset: -2px; }
@@ -133,7 +133,7 @@
 }
 
 // Parent item while its submenu is open
-.sidebar-link[data-bs-toggle="collapse"][aria-expanded="true"] { color: var(--#{$prefix}sidebar-active-color); .icon { color: currentColor; } }
+.sidebar-link[data-bs-toggle="collapse"][aria-expanded="true"] { color: var(--#{$prefix}sidebar-active-color); .icon, .ti { color: currentColor; } }
 
 // Submenu (Tailwind UI): vertical guide line under the parent icon, active child marked on the line
 // <a class="sidebar-link" href="#menu-x" data-bs-toggle="collapse" aria-expanded="false">..</a>

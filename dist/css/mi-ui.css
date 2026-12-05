@@ -7245,6 +7245,14 @@ a:focus-visible,
   flex-shrink: 0;
 }
 
+.ti {
+  display: inline-block;
+  font-size: 1.25em;
+  line-height: 1;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}
+
 .badge-soft-primary {
   color: rgb(7.9803921569%, 21.3529411765%, 50.6862745098%);
   background-color: rgb(91.4509803922%, 93.8823529412%, 99.2156862745%);
@@ -7649,9 +7657,10 @@ a:focus-visible,
   white-space: nowrap;
   transition: background-color 0.15s, color 0.15s;
 }
-.sidebar-link .icon {
+.sidebar-link .icon, .sidebar-link .ti {
   width: 1.5rem;
   height: 1.5rem;
+  font-size: 1.5rem;
   color: var(--mi-sidebar-icon-color);
   transition: color 0.15s;
 }
@@ -7663,7 +7672,7 @@ a:focus-visible,
   background: var(--mi-sidebar-active-bg);
   text-decoration: none;
 }
-.sidebar-link:hover .icon, .sidebar-link.active .icon {
+.sidebar-link:hover .icon, .sidebar-link:hover .ti, .sidebar-link.active .icon, .sidebar-link.active .ti {
   color: currentColor;
 }
 .sidebar-link:focus-visible {
@@ -7687,7 +7696,7 @@ a:focus-visible,
 .sidebar-link[data-bs-toggle=collapse][aria-expanded=true] {
   color: var(--mi-sidebar-active-color);
 }
-.sidebar-link[data-bs-toggle=collapse][aria-expanded=true] .icon {
+.sidebar-link[data-bs-toggle=collapse][aria-expanded=true] .icon, .sidebar-link[data-bs-toggle=collapse][aria-expanded=true] .ti {
   color: currentColor;
 }
 
@@ -7863,21 +7872,23 @@ a:focus-visible,
   font-weight: 600;
 }
 
-.btn .icon {
+.btn :is(.icon, .ti) {
   width: 1.25rem;
   height: 1.25rem;
+  font-size: 1.25rem;
   margin-inline-start: -0.125rem;
 }
 
-.btn-sm .icon, .btn-group-sm > .btn .icon {
+.btn-sm :is(.icon, .ti), .btn-group-sm > .btn :is(.icon, .ti) {
   width: 1rem;
   height: 1rem;
+  font-size: 1rem;
 }
 
 .btn-icon {
   padding-inline: 0.5rem;
 }
-.btn-icon .icon {
+.btn-icon .icon, .btn-icon .ti {
   margin: 0;
 }
 .btn-icon.btn-sm, .btn-group-sm > .btn-icon.btn {
@@ -8580,9 +8591,10 @@ a:focus-visible,
   border-radius: 0.375rem;
   margin-bottom: 0.75rem;
 }
-.stat .stat-icon .icon {
+.stat .stat-icon .icon, .stat .stat-icon .ti {
   width: 1.5rem;
   height: 1.5rem;
+  font-size: 1.5rem;
 }
 .stat .stat-label {
   font-size: 0.875rem;
@@ -8811,7 +8823,11 @@ a:focus-visible,
 .empty .empty-icon .icon {
   width: 3rem;
   height: 3rem;
+  font-size: 3rem;
   stroke-width: 1;
+}
+.empty .empty-icon .ti {
+  font-size: 3rem;
 }
 .empty .empty-title {
   font-size: 0.875rem;
@@ -8909,9 +8925,10 @@ a:focus-visible,
   flex-shrink: 0;
   color: var(--mi-toast-accent);
 }
-.toast-icon .icon, .toast-icon svg {
+.toast-icon .icon, .toast-icon .ti, .toast-icon svg {
   width: 1.5rem;
   height: 1.5rem;
+  font-size: 1.5rem;
   display: block;
 }
 

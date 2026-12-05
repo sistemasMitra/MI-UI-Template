@@ -39,12 +39,29 @@ a:focus-visible,
   color: var(--#{$prefix}secondary-color);
 }
 
+// Sizes both icon flavors: inline SVG (.icon → width/height) and Tabler webfont (.ti → font-size)
+@mixin icon-size($size) {
+  width: $size;
+  height: $size;
+  font-size: $size;
+}
+
 // Inline SVG icons (Heroicons, Tabler Icons, Lucide...)
 .icon {
   width: 1.25em;
   height: 1.25em;
   stroke-width: 1.5;
   vertical-align: -.25em;
+  flex-shrink: 0;
+}
+
+// Tabler Icons webfont: <i class="ti ti-home" aria-hidden="true"></i>
+// Requires dist/icons/tabler-icons.min.css (sets font-family and glyphs).
+.ti {
+  display: inline-block;
+  font-size: 1.25em;
+  line-height: 1;
+  vertical-align: -.2em;
   flex-shrink: 0;
 }
 

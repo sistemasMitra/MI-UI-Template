@@ -15,7 +15,8 @@
   .empty-icon {
     color: $gray-500;
     margin-bottom: .5rem;
-    .icon { width: 3rem; height: 3rem; stroke-width: 1; }
+    .icon { @include icon-size(3rem); stroke-width: 1; }
+    .ti { font-size: 3rem; }
   }
 
   .empty-title { font-size: $font-size-base; font-weight: 600; color: var(--#{$prefix}emphasis-color); margin-bottom: .25rem; }
